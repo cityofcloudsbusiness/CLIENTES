@@ -1,0 +1,925 @@
+/* ==========================================================================
+   Official Brand Logo Integration (Header, Footer & Editorial Stamp)
+   ========================================================================== */
+
+.brand-official {
+	gap: 13px;
+	transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.brand-official:hover {
+	opacity: 0.92;
+}
+
+.brand-logo-mark {
+	height: 44px;
+	width: auto;
+	object-fit: contain;
+	flex-shrink: 0;
+}
+
+.brand-logo-wordmark {
+	height: 35px;
+	width: auto;
+	object-fit: contain;
+}
+
+.footer-brand-logo {
+	height: 82px;
+	width: auto;
+	object-fit: contain;
+}
+
+.image-stamp-official {
+	gap: 4px;
+	padding: 8px;
+}
+
+.image-stamp-official img {
+	width: 38px;
+	height: auto;
+	object-fit: contain;
+}
+
+@media (max-width: 600px) {
+	.brand-official {
+		gap: 9px;
+	}
+
+	.brand-logo-mark {
+		height: 36px;
+	}
+
+	.brand-logo-wordmark {
+		height: 27px;
+	}
+
+	.footer-brand-logo {
+		height: 70px;
+	}
+
+	.image-stamp-official img {
+		width: 32px;
+	}
+}
+
+/* ==========================================================================
+   Borges Costa Advogados — Interactive Editorial Bento Showcase (#atuacao)
+   ========================================================================== */
+
+.showcase-section {
+	position: relative;
+	overflow: hidden;
+	color: #f3eee4;
+	background:
+		radial-gradient(ellipse 46% 36% at 88% 8%, rgba(196, 164, 107, 0.14), transparent 70%),
+		radial-gradient(ellipse 42% 34% at 10% 92%, rgba(223, 197, 143, 0.09), transparent 72%),
+		linear-gradient(180deg, #171613 0%, #13110e 52%, #171512 100%);
+	isolation: isolate;
+}
+
+/* Lightweight golden hexagonal lattice (zero mask/blur overhead for 60fps scroll) */
+.showcase-hex {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	opacity: 0.42;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='166' viewBox='0 0 96 166'%3E%3Cg fill='none' stroke='%23c4a46b' stroke-opacity='0.11' stroke-width='0.9'%3E%3Cpath d='M48 0L96 27.7V83L48 110.7L0 83V27.7Z'/%3E%3Cpath d='M48 110.7V166M0 83L-48 110.7M96 83L144 110.7M0 27.7L-48 0M96 27.7L144 0'/%3E%3C/g%3E%3C/svg%3E");
+	background-size: 96px 166px;
+}
+
+.showcase-glow {
+	display: none;
+}
+
+.showcase-inner {
+	position: relative;
+	z-index: 2;
+}
+
+/* Header & interactive sliding filter pills */
+.showcase-head {
+	display: grid;
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+	gap: clamp(28px, 4vw, 64px);
+	align-items: end;
+	margin-bottom: 48px;
+}
+
+.showcase-head-copy h2 {
+	margin: 0;
+	font-size: clamp(38px, 4.4vw, 56px);
+	line-height: 1.08;
+	letter-spacing: -0.035em;
+	color: #f8f4ec;
+}
+
+.showcase-head-copy h2 em {
+	color: var(--gold);
+	font-style: italic;
+}
+
+.showcase-head-side {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 24px;
+}
+
+.showcase-head-side > p {
+	max-width: 440px;
+	margin: 0;
+	color: #bcb6aa;
+	font-size: 13.5px;
+	line-height: 1.8;
+	text-align: right;
+}
+
+.showcase-filters {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 5px;
+	border: 1px solid rgba(223, 197, 143, 0.2);
+	background: rgba(24, 21, 17, 0.9);
+}
+
+.filter-pill-indicator {
+	position: absolute;
+	top: 5px;
+	bottom: 5px;
+	left: 5px;
+	width: 0;
+	background: linear-gradient(135deg, var(--gold-light), var(--gold));
+	transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+	pointer-events: none;
+	z-index: 0;
+}
+
+.filter-tab {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 16px;
+	border: 0;
+	background: transparent;
+	color: #ccc6ba;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: color 0.25s ease;
+	white-space: nowrap;
+}
+
+.filter-tab span {
+	font-family: var(--serif);
+	font-size: 11px;
+	opacity: 0.72;
+}
+
+.filter-tab:hover {
+	color: #ffffff;
+}
+
+.filter-tab.is-active {
+	color: var(--night);
+}
+
+.filter-tab.is-active span {
+	opacity: 0.9;
+}
+
+.filter-tab:focus-visible {
+	outline: 1px solid var(--gold-light);
+	outline-offset: 2px;
+}
+
+/* 12-column precision Bento grid */
+.bento-grid {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 20px;
+	perspective: 1200px;
+}
+
+.span-7 { grid-column: span 7; }
+.span-5 { grid-column: span 5; }
+.span-4 { grid-column: span 4; }
+.span-12 { grid-column: span 12; }
+
+/* When filtered to 3 matching service cards, form a balanced 3-col row (4+4+4=12) */
+.bento-grid.is-filtered .bento-service:not(.is-hidden) {
+	grid-column: span 4;
+}
+
+.bento-card.is-hidden {
+	display: none;
+}
+
+/* Base Bento card */
+.bento-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	contain: layout style paint;
+	border: 1px solid rgba(223, 197, 143, 0.15);
+	background: linear-gradient(155deg, rgba(35, 31, 26, 0.94) 0%, rgba(20, 18, 15, 0.98) 100%);
+	box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+	transition:
+		border-color 0.28s ease,
+		box-shadow 0.28s ease,
+		transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-card:hover {
+	border-color: rgba(223, 197, 143, 0.48);
+	box-shadow: 0 28px 64px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(223, 197, 143, 0.14);
+}
+
+/* Cursor-tracking brushed champagne spotlight */
+.bento-spotlight {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.32s ease;
+	background: radial-gradient(
+		360px circle at var(--mx, 50%) var(--my, 50%),
+		rgba(223, 197, 143, 0.16),
+		rgba(196, 164, 107, 0.05) 38%,
+		transparent 68%
+	);
+}
+
+.bento-card:hover .bento-spotlight {
+	opacity: 1;
+}
+
+/* Corner architectural bracket animation on service cards */
+.bento-corner-tl {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 18px;
+	height: 18px;
+	border-top: 1px solid rgba(223, 197, 143, 0.55);
+	border-left: 1px solid rgba(223, 197, 143, 0.55);
+	pointer-events: none;
+	z-index: 3;
+	transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), height 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.bento-card:hover .bento-corner-tl {
+	width: 44px;
+	height: 44px;
+	border-color: var(--gold-light);
+}
+
+/* Service Cards (01 - 06) */
+.bento-service {
+	min-height: 298px;
+	padding: 28px 28px 24px;
+	justify-content: space-between;
+}
+
+.bento-top {
+	position: relative;
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 24px;
+}
+
+.bento-num {
+	color: var(--gold-light);
+	font-family: var(--serif);
+	font-size: 13px;
+	letter-spacing: 0.08em;
+}
+
+.bento-tag {
+	padding: 4px 10px;
+	border: 1px solid rgba(223, 197, 143, 0.18);
+	background: rgba(196, 164, 107, 0.06);
+	color: #c8bfa9;
+	font-size: 8.5px;
+	font-weight: 600;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+}
+
+.bento-icon {
+	margin-left: auto;
+	width: 42px;
+	height: 42px;
+	display: grid;
+	place-items: center;
+	border: 1px solid rgba(223, 197, 143, 0.24);
+	background: rgba(196, 164, 107, 0.07);
+	color: var(--gold-light);
+	transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bento-icon svg {
+	width: 19px;
+	height: 19px;
+}
+
+.bento-service:hover .bento-icon {
+	transform: scale(1.08) translateY(-2px);
+	border-color: rgba(223, 197, 143, 0.65);
+	background: rgba(223, 197, 143, 0.16);
+	box-shadow: 0 8px 24px rgba(196, 164, 107, 0.2);
+}
+
+.bento-body {
+	position: relative;
+	z-index: 3;
+	margin-bottom: 24px;
+}
+
+.bento-body h3 {
+	margin: 0 0 12px;
+	color: #f8f4ec;
+	font-family: var(--serif);
+	font-size: clamp(22px, 1.9vw, 26px);
+	font-weight: 400;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	transition: color 0.25s ease;
+}
+
+.bento-service:hover .bento-body h3 {
+	color: var(--gold-light);
+}
+
+.bento-body p {
+	margin: 0;
+	color: #b7b1a5;
+	font-size: 12.5px;
+	line-height: 1.8;
+}
+
+.bento-foot {
+	position: relative;
+	z-index: 3;
+	padding-top: 16px;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bento-link {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding-bottom: 3px;
+	color: var(--gold-light);
+	font-size: 9.5px;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	transition: color 0.22s ease;
+}
+
+.bento-link::after {
+	content: '';
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	height: 1px;
+	background: var(--gold-light);
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-link span {
+	display: inline-block;
+	transition: transform 0.25s ease;
+}
+
+.bento-service:hover .bento-link::after,
+.bento-link:hover::after {
+	transform: scaleX(1);
+}
+
+.bento-service:hover .bento-link span,
+.bento-link:hover span {
+	transform: translate(3px, -3px);
+}
+
+/* Photographic Editorial Manifesto Card (socias-escritorio.jpg) & Side Photo (socias-perfil.jpg) */
+.bento-photo-hero {
+	min-height: 360px;
+	justify-content: flex-end;
+}
+
+.bento-photo-side {
+	min-height: 298px;
+	justify-content: flex-end;
+}
+
+.bento-photo-media {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+}
+
+.bento-photo-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center 16%;
+	transform: scale(1.01);
+	transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s ease;
+}
+
+.bento-photo-hero:hover .bento-photo-media img,
+.bento-photo-side:hover .bento-photo-media img {
+	transform: scale(1.07);
+}
+
+.bento-photo-scrim {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	background:
+		linear-gradient(180deg, rgba(16, 14, 11, 0.08) 0%, rgba(16, 14, 11, 0.22) 38%, rgba(14, 12, 10, 0.92) 82%, rgba(14, 12, 10, 0.97) 100%),
+		linear-gradient(90deg, rgba(14, 12, 10, 0.56) 0%, transparent 55%);
+}
+
+.bento-photo-scrim-soft {
+	background: linear-gradient(180deg, rgba(16, 14, 11, 0.05) 0%, rgba(16, 14, 11, 0.16) 48%, rgba(14, 12, 10, 0.94) 92%);
+}
+
+/* Diagonal metallic sheen reflection on hover */
+.bento-sheen {
+	position: absolute;
+	inset: -20% -60%;
+	z-index: 2;
+	pointer-events: none;
+	background: linear-gradient(110deg, transparent 38%, rgba(223, 197, 143, 0.22) 50%, transparent 62%);
+	transform: translateX(-110%);
+	transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-card:hover .bento-sheen {
+	transform: translateX(110%);
+}
+
+.bento-photo-body {
+	position: relative;
+	z-index: 3;
+	padding: 30px 32px 28px;
+}
+
+.bento-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 14px;
+	padding: 6px 12px;
+	border: 1px solid rgba(223, 197, 143, 0.38);
+	background: rgba(18, 16, 13, 0.86);
+	color: var(--gold-light);
+	font-size: 9px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.chip-dot,
+.status-pulse {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--gold-light);
+	box-shadow: 0 0 0 0 rgba(223, 197, 143, 0.65);
+	animation: goldPulse 2.4s ease-out infinite;
+}
+
+@keyframes goldPulse {
+	0% { box-shadow: 0 0 0 0 rgba(223, 197, 143, 0.65); }
+	70% { box-shadow: 0 0 0 9px rgba(223, 197, 143, 0); }
+	100% { box-shadow: 0 0 0 0 rgba(223, 197, 143, 0); }
+}
+
+.bento-photo-hero h3 {
+	margin: 0 0 10px;
+	color: #f9f5ee;
+	font-family: var(--serif);
+	font-size: clamp(28px, 2.8vw, 36px);
+	font-weight: 400;
+	line-height: 1.12;
+	letter-spacing: -0.025em;
+}
+
+.bento-photo-hero h3 em {
+	color: var(--gold-light);
+	font-style: italic;
+}
+
+.bento-photo-hero p {
+	max-width: 520px;
+	margin: 0 0 18px;
+	color: #dbd4c7;
+	font-size: 13.5px;
+	line-height: 1.75;
+}
+
+.bento-photo-hero p strong {
+	color: #ffffff;
+	font-weight: 600;
+}
+
+.bento-photo-foot {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	color: var(--gold-light);
+	font-size: 9px;
+	font-weight: 600;
+	letter-spacing: 0.17em;
+	text-transform: uppercase;
+}
+
+.bento-rule {
+	width: 34px;
+	height: 1px;
+	background: rgba(223, 197, 143, 0.55);
+}
+
+.bento-photo-side-body {
+	padding: 24px 26px;
+}
+
+.bento-side-kicker {
+	display: inline-block;
+	margin-bottom: 8px;
+	color: var(--gold-light);
+	font-size: 9px;
+	font-weight: 600;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+.bento-photo-side-body p {
+	margin: 0;
+	color: #ece6da;
+	font-family: var(--serif);
+	font-size: 18px;
+	line-height: 1.4;
+}
+
+/* Full-width Concierge Schedule & Contact Bar (advogada-retrato.jpg + official Image 2 info) */
+.bento-concierge {
+	display: grid;
+	grid-template-columns: auto minmax(0, 0.95fr) 1px minmax(0, 1.35fr);
+	align-items: center;
+	gap: clamp(22px, 3vw, 38px);
+	padding: 26px 32px;
+	background:
+		radial-gradient(ellipse 42% 110% at 8% 50%, rgba(196, 164, 107, 0.14), transparent 72%),
+		linear-gradient(125deg, rgba(33, 29, 23, 0.96) 0%, rgba(19, 17, 14, 0.98) 100%);
+	border-color: rgba(223, 197, 143, 0.28);
+}
+
+.concierge-portrait {
+	position: relative;
+	z-index: 3;
+	width: 96px;
+	height: 96px;
+	flex-shrink: 0;
+}
+
+.concierge-portrait img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center 14%;
+	border: 1px solid rgba(223, 197, 143, 0.65);
+	transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-concierge:hover .concierge-portrait img {
+	transform: scale(1.04);
+}
+
+.concierge-ring {
+	position: absolute;
+	inset: -6px;
+	border: 1px solid rgba(196, 164, 107, 0.32);
+	pointer-events: none;
+	transition: inset 0.35s ease, border-color 0.35s ease;
+}
+
+.bento-concierge:hover .concierge-ring {
+	inset: -9px;
+	border-color: rgba(223, 197, 143, 0.58);
+}
+
+.concierge-hours {
+	position: relative;
+	z-index: 3;
+}
+
+.concierge-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	margin-bottom: 10px;
+	color: var(--gold-light);
+	font-size: 9.5px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.concierge-hours h3 {
+	margin: 0 0 4px;
+	color: #e8e2d6;
+	font-family: var(--sans);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+}
+
+.concierge-time {
+	margin: 0;
+	color: #ffffff;
+	font-family: var(--serif);
+	font-size: clamp(24px, 2.2vw, 30px);
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+}
+
+.concierge-divider {
+	position: relative;
+	z-index: 3;
+	width: 1px;
+	height: 76px;
+	background: linear-gradient(180deg, transparent, rgba(223, 197, 143, 0.38), transparent);
+}
+
+.concierge-contacts {
+	position: relative;
+	z-index: 3;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.concierge-label {
+	color: #b4ad9f;
+	font-size: 9px;
+	font-weight: 600;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+.concierge-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+}
+
+.concierge-btn {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 13px;
+	min-height: 58px;
+	padding: 10px 18px;
+	overflow: hidden;
+	transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.concierge-btn:hover {
+	transform: translateY(-2px);
+}
+
+.concierge-btn svg {
+	width: 20px;
+	height: 20px;
+	flex-shrink: 0;
+}
+
+.concierge-btn span {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.25;
+}
+
+.concierge-btn small {
+	font-size: 8.5px;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	opacity: 0.78;
+}
+
+.concierge-btn strong {
+	font-size: 14.5px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+}
+
+.concierge-btn em {
+	margin-left: 6px;
+	font-style: normal;
+	font-size: 13px;
+	transition: transform 0.25s ease;
+}
+
+.concierge-btn:hover em {
+	transform: translate(2px, -2px);
+}
+
+.concierge-btn-gold {
+	color: var(--night);
+	background: linear-gradient(135deg, #e7cfa0 0%, var(--gold) 100%);
+	box-shadow: 0 12px 28px rgba(196, 164, 107, 0.22);
+}
+
+.concierge-btn-gold:hover {
+	background: linear-gradient(135deg, #f0dcaf 0%, #d2b277 100%);
+	box-shadow: 0 16px 36px rgba(196, 164, 107, 0.34);
+}
+
+.concierge-btn-glass {
+	color: #f6f1e7;
+	border: 1px solid rgba(223, 197, 143, 0.34);
+	background: rgba(255, 255, 255, 0.04);
+}
+
+.concierge-btn-glass svg,
+.concierge-btn-glass em {
+	color: var(--gold-light);
+}
+
+.concierge-btn-glass:hover {
+	border-color: var(--gold-light);
+	background: rgba(223, 197, 143, 0.11);
+}
+
+.showcase-section .practice-disclaimer {
+	margin-top: 26px;
+	color: #9b9487;
+	font-size: 10.5px;
+	letter-spacing: 0.02em;
+}
+
+/* Snappy progressive-enhancement scroll reveal (zero blank delay on scroll) */
+.showcase-section.has-reveal-js [data-reveal] {
+	opacity: 0;
+	transform: translate3d(0, 14px, 0);
+}
+
+.showcase-section.has-reveal-js [data-reveal].is-revealed {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+	transition:
+		opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+		transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+		border-color 0.28s ease,
+		box-shadow 0.28s ease;
+}
+
+/* Tablet breakpoint */
+@media (max-width: 1040px) {
+	.showcase-head {
+		grid-template-columns: 1fr;
+		align-items: start;
+		margin-bottom: 36px;
+	}
+
+	.showcase-head-side {
+		align-items: flex-start;
+	}
+
+	.showcase-head-side > p {
+		text-align: left;
+	}
+
+	.bento-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.span-7,
+	.span-12 {
+		grid-column: 1 / -1;
+	}
+
+	.span-5,
+	.span-4,
+	.bento-grid.is-filtered .bento-service:not(.is-hidden) {
+		grid-column: span 1;
+	}
+
+	.bento-concierge {
+		grid-template-columns: auto 1fr;
+		gap: 24px;
+	}
+
+	.concierge-divider {
+		display: none;
+	}
+
+	.concierge-contacts {
+		grid-column: 1 / -1;
+		padding-top: 18px;
+		border-top: 1px solid rgba(223, 197, 143, 0.16);
+	}
+}
+
+/* Mobile breakpoint */
+@media (max-width: 640px) {
+	.showcase-filters {
+		width: 100%;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.showcase-filters::-webkit-scrollbar {
+		display: none;
+	}
+
+	.filter-tab {
+		padding: 9px 12px;
+		font-size: 9px;
+	}
+
+	.bento-grid {
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+
+	.bento-photo-hero {
+		min-height: 390px;
+	}
+
+	.bento-photo-body {
+		padding: 24px 22px;
+	}
+
+	.bento-service {
+		min-height: 0;
+		padding: 24px 22px 20px;
+	}
+
+	.bento-photo-side {
+		min-height: 310px;
+	}
+
+	.bento-concierge {
+		grid-template-columns: 1fr;
+		padding: 24px 20px;
+		gap: 18px;
+	}
+
+	.concierge-portrait {
+		width: 82px;
+		height: 82px;
+	}
+
+	.concierge-actions {
+		flex-direction: column;
+	}
+
+	.concierge-btn {
+		width: 100%;
+		justify-content: space-between;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.showcase-glow-a,
+	.showcase-glow-b,
+	.chip-dot,
+	.status-pulse {
+		animation: none !important;
+	}
+
+	.showcase-section.has-reveal-js [data-reveal] {
+		opacity: 1 !important;
+		transform: none !important;
+	}
+
+	.bento-sheen {
+		display: none;
+	}
+}

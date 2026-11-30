@@ -1,0 +1,58 @@
+# ==============================================================================
+# .gitignore — Borges Costa Advogados (Deploy Laravel + public_html na Hostinger)
+# ==============================================================================
+# Mantém no repositório apenas o necessário para instalar/rodar na Hostinger:
+# - advocacia/ (código Laravel, views, routes, config, composer.json/lock)
+# - public_html/ (index.php, .htaccess, images/ e build/ já compilado pelo Vite)
+# ==============================================================================
+
+# --- Dependências (reinstaladas no servidor via Composer / localmente via npm) ---
+/node_modules/
+/advocacia/node_modules/
+/advocacia/vendor/
+
+# --- Variáveis de ambiente e segredos (criar/manter direto na Hostinger) ---
+.env
+.env.*
+!.env.example
+/advocacia/.env
+/advocacia/.env.*
+!/advocacia/.env.example
+
+# --- Banco local e arquivos temporários de desenvolvimento ---
+/advocacia/database/*.sqlite
+/advocacia/database/*.sqlite-journal
+/advocacia/database/*.sqlite-shm
+/advocacia/database/*.sqlite-wal
+/public_html/hot
+/public_html/storage
+
+# --- Caches, logs, sessões e views compiladas do Laravel ---
+/advocacia/bootstrap/cache/*.php
+/advocacia/storage/app/*
+!/advocacia/storage/app/.gitignore
+!/advocacia/storage/app/public/
+/advocacia/storage/app/public/*
+!/advocacia/storage/app/public/.gitignore
+/advocacia/storage/framework/cache/data/*
+!/advocacia/storage/framework/cache/data/.gitignore
+/advocacia/storage/framework/sessions/*
+!/advocacia/storage/framework/sessions/.gitignore
+/advocacia/storage/framework/testing/*
+!/advocacia/storage/framework/testing/.gitignore
+/advocacia/storage/framework/views/*.php
+/advocacia/storage/logs/*.log
+
+# --- Logs, testes e arquivos de sistema / IDE ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.phpunit.result.cache
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
