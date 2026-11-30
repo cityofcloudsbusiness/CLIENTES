@@ -5,7 +5,7 @@ import { defineConfig } from 'vite';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const laravelRoot = path.resolve(__dirname, 'advocacia');
-const publicHtmlDir = path.resolve(__dirname, 'public_html');
+const publicDir = __dirname;
 const homeBladePath = path.resolve(laravelRoot, 'resources/views/home.blade.php');
 
 function renderHomeBlade(origin) {
@@ -71,7 +71,7 @@ function laravelBladeDevPlugin() {
 
 export default defineConfig({
   root: laravelRoot,
-  publicDir: publicHtmlDir,
+  publicDir,
   plugins: [laravelBladeDevPlugin()],
   server: {
     host: 'localhost',
@@ -82,7 +82,7 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: path.resolve(publicHtmlDir, 'build'),
+    outDir: path.resolve(publicDir, 'build'),
     emptyOutDir: true,
     copyPublicDir: false,
     manifest: 'manifest.json',

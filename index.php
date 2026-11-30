@@ -5,7 +5,7 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
-$laravelRoot = __DIR__.'/../advocacia';
+$laravelRoot = __DIR__.'/advocacia';
 
 // Determine if the application is in maintenance mode...
 if (file_exists($maintenance = $laravelRoot.'/storage/framework/maintenance.php')) {

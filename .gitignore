@@ -1,9 +1,9 @@
 # ==============================================================================
-# .gitignore — Borges Costa Advogados (Deploy Laravel + public_html na Hostinger)
+# .gitignore — Borges Costa Advogados (Deploy Laravel direto no public_html da Hostinger)
 # ==============================================================================
-# Mantém no repositório apenas o necessário para instalar/rodar na Hostinger:
-# - advocacia/ (código Laravel, views, routes, config, composer.json/lock)
-# - public_html/ (index.php, .htaccess, images/ e build/ já compilado pelo Vite)
+# Mantém no repositório apenas o necessário para rodar direto no public_html da Hostinger:
+# - Raiz do repositório (index.php, .htaccess, images/ e build/ já compilado pelo Vite)
+# - advocacia/ (código Laravel, views, routes, config, composer.json/lock — bloqueada via .htaccess)
 # ==============================================================================
 
 # --- Dependências (reinstaladas no servidor via Composer / localmente via npm) ---
@@ -24,8 +24,8 @@
 /advocacia/database/*.sqlite-journal
 /advocacia/database/*.sqlite-shm
 /advocacia/database/*.sqlite-wal
-/public_html/hot
-/public_html/storage
+/hot
+/storage
 
 # --- Caches, logs, sessões e views compiladas do Laravel ---
 /advocacia/bootstrap/cache/*.php
