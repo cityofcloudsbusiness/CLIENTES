@@ -20,7 +20,9 @@ class GuardianPortalController extends Controller
                 'enrollments.course.handouts',
                 'enrollments.classGroup.teacher',
                 'enrollments.lessons',
+                'enrollments.grades.teacher',
                 'enrollments.needs' => fn ($q) => $q->where('visible_to_guardian', true)->with('teacher')->latest(),
+                'intensiveEnrollments.sessions',
             ])
             ->orderBy('name')
             ->get();
@@ -49,7 +51,10 @@ class GuardianPortalController extends Controller
             'enrollments.course.handouts.module',
             'enrollments.classGroup.teacher',
             'enrollments.lessons',
+            'enrollments.grades.teacher',
             'enrollments.needs' => fn ($q) => $q->where('visible_to_guardian', true)->with(['teacher', 'lesson'])->latest(),
+            'intensiveEnrollments.teacher',
+            'intensiveEnrollments.sessions',
         ]);
 
         $missedByEnrollment = [];

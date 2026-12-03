@@ -6,6 +6,7 @@
 
 @section('header_actions')
     <a href="{{ route('admin.courses.index') }}" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">← Todos os Cursos</a>
+    <a href="{{ route('courses.syllabus-pdf', $course) }}" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">📄 Ementa PDF</a>
     <a href="{{ route('courses.show', $course) }}" target="_blank" class="px-3.5 py-2 rounded-xl bg-teal-50 text-teal-800 text-xs font-bold hover:bg-teal-100">Ver Página SEO ↗</a>
 @endsection
 

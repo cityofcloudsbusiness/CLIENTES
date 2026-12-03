@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\ClassGroup;
 use App\Models\ClassSessionLog;
 use App\Models\Enrollment;
+use App\Models\IntensiveEnrollment;
+use App\Models\MakeupRequest;
 use App\Models\StudentLesson;
 use App\Models\StudentNeed;
 use Illuminate\Http\JsonResponse;
@@ -50,7 +52,27 @@ class TeacherPortalController extends Controller
             ->limit(12)
             ->get();
 
-        return view('teacher.dashboard', compact('classes', 'pendingAbsences', 'openNeeds'));
+        // Confirmed makeups specifically assigned to this teacher by ID (so teacher knows they will teach it!)
+        $assignedMakeups = MakeupRequest::query()
+            ->with(['student', 'enrollment.course', 'studentLesson', 'confirmer'])
+            ->when($user->isTeacher(), fn ($q) => $q->where('assigned_teacher_id', $user->id))
+            ->whereIn('status', [MakeupRequest::STATUS_CONFIRMED, MakeupRequest::STATUS_PENDING])
+            ->orderByRaw("CASE status WHEN 'confirmed' THEN 1 ELSE 2 END")
+            ->orderBy('scheduled_date')
+            ->get();
+
+        $myIntensivesCount = IntensiveEnrollment::query()
+            ->where('status', IntensiveEnrollment::STATUS_ACTIVE)
+            ->when($user->isTeacher(), fn ($q) => $q->where('teacher_id', $user->id))
+            ->count();
+
+        return view('teacher.dashboard', compact(
+            'classes',
+            'pendingAbsences',
+            'openNeeds',
+            'assignedMakeups',
+            'myIntensivesCount'
+        ));
     }
 
     /**
@@ -244,6 +266,32 @@ class TeacherPortalController extends Controller
                     ]
                 );
             }
+            // When teacher requests a makeup from the 3-click modal, create/update MakeupRequest awaiting Admin confirmation!
+            if ($data['attendance_status'] === StudentLesson::STATUS_MAKEUP_SCHEDULED && ! empty($data['makeup_date'])) {
+                $isAdmin = $request->user()->isAdmin();
+                MakeupRequest::updateOrCreate(
+                    [
+                        'enrollment_id' => $lesson->enrollment_id,
+                        'student_lesson_id' => $lesson->id,
+                    ],
+                    [
+                        'student_id' => $lesson->enrollment->student_id,
+                        'lesson_summary' => "Aula #{$lesson->sequence_number} — {$lesson->lesson_title}",
+                        'requested_by' => $request->user()->id,
+                        'requested_by_role' => $isAdmin ? 'admin' : 'teacher',
+                        'assigned_teacher_id' => $request->user()->isTeacher()
+                            ? $request->user()->id
+                            : ($lesson->enrollment->classGroup?->teacher_id),
+                        'confirmed_by' => $isAdmin ? $request->user()->id : null,
+                        'scheduled_date' => $data['makeup_date'],
+                        'scheduled_time' => ($data['makeup_time'] ?? null) ?: '14:00',
+                        'duration_minutes' => 90,
+                        'status' => $isAdmin ? MakeupRequest::STATUS_CONFIRMED : MakeupRequest::STATUS_PENDING,
+                        'confirmed_at' => $isAdmin ? now() : null,
+                        'request_notes' => ($data['makeup_notes'] ?? null) ?: 'Solicitada via grade de chamada.',
+                    ]
+                );
+            }
         }
 
         $lesson->refresh();
@@ -263,7 +311,11 @@ class TeacherPortalController extends Controller
             ]);
         }
 
-        return back()->with('success', "Chamada atualizada ({$lesson->statusLabel()}) para {$lesson->enrollment->student->name}.");
+        $extraMsg = ($data['attendance_status'] === StudentLesson::STATUS_MAKEUP_SCHEDULED && ! $request->user()->isAdmin() && ! empty($data['makeup_date']))
+            ? ' Solicitação de reposição enviada para confirmação da administração!'
+            : '';
+
+        return back()->with('success', "Chamada atualizada ({$lesson->statusLabel()}) para {$lesson->enrollment->student->name}.{$extraMsg}");
     }
 
     public function studentProfile(Enrollment $enrollment): View
@@ -271,19 +323,31 @@ class TeacherPortalController extends Controller
         $enrollment->load([
             'student.guardians',
             'course.handouts',
+            'course.curriculumTemplate.modules',
             'classGroup.teacher',
             'lessons',
             'needs.teacher',
             'needs.lesson',
+            'grades.teacher',
+            'makeupRequests.assignedTeacher',
         ]);
 
         $stats = $enrollment->attendanceStats();
+        $gradeStats = $enrollment->gradeStats();
         $missedLessons = $enrollment->lessons->whereIn('attendance_status', [
             StudentLesson::STATUS_ABSENT,
             StudentLesson::STATUS_MAKEUP_SCHEDULED,
         ]);
 
-        return view('teacher.student', compact('enrollment', 'stats', 'missedLessons'));
+        $moduleTitles = $enrollment->lessons->pluck('module_title')->unique()->values();
+
+        return view('teacher.student', compact(
+            'enrollment',
+            'stats',
+            'gradeStats',
+            'missedLessons',
+            'moduleTitles'
+        ));
     }
 
     public function storeNeed(Request $request, Enrollment $enrollment): RedirectResponse

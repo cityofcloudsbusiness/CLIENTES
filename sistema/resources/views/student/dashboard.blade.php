@@ -36,9 +36,12 @@
                     </p>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <a href="{{ route('reports.enrollment-pdf', $enrollment) }}" class="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold transition">
+                        📄 Boletim PDF
+                    </a>
                     <a href="{{ route('student.schedule', $enrollment) }}" class="px-5 py-2.5 rounded-full bg-[#FFC727] hover:bg-[#F2B705] text-brand-navy text-xs font-extrabold shadow-md transition">
-                        Ver Cronograma Completo →
+                        Cronograma & Notas →
                     </a>
                 </div>
             </div>

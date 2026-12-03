@@ -5,10 +5,37 @@
 @section('page_subtitle', 'Início '.$enrollment->start_date->format('d/m/Y').' • Previsão de término '.($enrollment->expected_end_date?->format('d/m/Y') ?: '—').' • Feriados já descontados.')
 
 @section('header_actions')
+    <a href="{{ route('reports.enrollment-pdf', $enrollment) }}" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">📄 Exportar Boletim PDF</a>
     <a href="{{ route('student.dashboard') }}" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">← Meu Painel</a>
 @endsection
 
 @section('content')
+@if($enrollment->grades->isNotEmpty())
+    <div class="mb-6 bg-white rounded-2xl border border-indigo-200 shadow-xs overflow-hidden">
+        <div class="px-6 py-4 bg-indigo-50/70 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-2">
+            <div>
+                <h2 class="font-extrabold text-brand-navy text-sm">Meu Boletim de Notas (Módulos & Participação)</h2>
+                <p class="text-xs text-slate-500">Média Geral: <strong class="text-indigo-800">{{ number_format((float)$gradeStats['average'], 1, ',', '.') }}</strong></p>
+            </div>
+            <a href="{{ route('reports.enrollment-pdf', $enrollment) }}" class="text-xs font-extrabold text-rose-600 hover:underline">Baixar PDF completo →</a>
+        </div>
+        <div class="divide-y divide-slate-100">
+            @foreach($enrollment->grades as $g)
+                <div class="px-6 py-3 flex items-center justify-between gap-3 text-xs">
+                    <div>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold {{ $g->typeBadgeClasses() }}">{{ $g->typeLabel() }}</span>
+                        <span class="text-slate-400 ml-1">{{ $g->evaluated_date->format('d/m/Y') }}</span>
+                        <p class="font-bold text-brand-navy mt-1">{{ $g->title }}</p>
+                        @if($g->notes) <p class="text-slate-500 italic">"{{ $g->notes }}"</p> @endif
+                    </div>
+                    <span class="px-3 py-1 rounded-xl border font-extrabold text-sm {{ $g->scoreColorClass() }}">
+                        {{ number_format((float)$g->score, 1, ',', '.') }} / {{ number_format((float)$g->max_score, 0) }}
+                    </span>
+                </div>
+            @endforeach
+        </div>
+    </div>
+@endif
 @if($missedLessons->isNotEmpty())
     <div class="mb-6 rounded-2xl bg-rose-50 border border-rose-200 p-5">
         <h2 class="text-sm font-extrabold text-rose-800 mb-2">Aulas para Reposição ({{ $missedLessons->count() }})</h2>

@@ -98,8 +98,9 @@
 
             <div id="guardian-existing-box" class="hidden grid sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Selecionar Responsável</label>
-                    <select name="existing_guardian_id" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Pesquisar e Selecionar Responsável</label>
+                    <input type="text" id="search-existing-guardian" oninput="filterGuardianSelect(this.value)" placeholder="Buscar pai/mãe por nome ou e-mail..." class="w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs mb-1.5">
+                    <select id="existing-guardian-select" name="existing_guardian_id" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
                         <option value="">Escolha...</option>
                         @foreach($guardians as $g)
                             <option value="{{ $g->id }}">{{ $g->name }} ({{ $g->email }})</option>
@@ -202,6 +203,15 @@
     function toggleGuardianMode(mode) {
         document.getElementById('guardian-existing-box').classList.toggle('hidden', mode !== 'existing');
         document.getElementById('guardian-new-box').classList.toggle('hidden', mode !== 'new');
+    }
+
+    function filterGuardianSelect(term) {
+        const q = term.toLowerCase().trim();
+        const select = document.getElementById('existing-guardian-select');
+        Array.from(select.options).forEach((opt, idx) => {
+            if (idx === 0) return;
+            opt.hidden = q !== '' && !opt.text.toLowerCase().includes(q);
+        });
     }
 </script>
 @endsection

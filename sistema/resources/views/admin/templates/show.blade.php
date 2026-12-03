@@ -6,6 +6,7 @@
 
 @section('header_actions')
     <a href="{{ route('admin.templates.index') }}" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200">← Grades Modelo</a>
+    <a href="{{ route('reports.template-pdf', $template) }}" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">📄 Ementa PDF</a>
     <a href="{{ route('admin.templates.export', $template) }}" class="px-3.5 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-navy-light">Exportar JSON</a>
 @endsection
 

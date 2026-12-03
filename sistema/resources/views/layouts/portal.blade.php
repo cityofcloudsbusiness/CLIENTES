@@ -57,16 +57,21 @@
                     <div class="pt-3 pb-1 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">Acadêmico</div>
                     <x-portal-nav-link route="admin.students.index" label="Alunos & Matrículas" icon="users" />
                     <x-portal-nav-link route="admin.classes.index" label="Turmas & Horários" icon="grid" />
+                    <x-portal-nav-link route="admin.makeups.index" label="Confirmação Reposições" icon="check" />
+                    <x-portal-nav-link route="intensives.index" label="Módulos Intensivos" icon="layers" />
                     <x-portal-nav-link route="admin.courses.index" label="Cursos & Apostilas" icon="book" />
                     <x-portal-nav-link route="admin.templates.index" label="Grades Modelo / Externo" icon="layers" />
-                    <div class="pt-3 pb-1 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">Calendário & Equipe</div>
+                    <div class="pt-3 pb-1 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">Calendário & Sistema</div>
                     <x-portal-nav-link route="admin.holidays.index" label="Feriados & Recessos" icon="calendar" />
                     <x-portal-nav-link route="teacher.dashboard" label="Grade de Chamada" icon="check" />
                     <x-portal-nav-link route="admin.users.index" label="Professores & Pais" icon="shield" />
+                    <x-portal-nav-link route="admin.backups.index" label="Backup Geral JSON" icon="layers" />
                     <x-portal-nav-link route="admin.settings" label="Configurações & SEO" icon="settings" />
                 @elseif($user->isTeacher())
-                    <x-portal-nav-link route="teacher.dashboard" label="Minhas Turmas & Chamada" icon="home" />
-                    @foreach(\App\Models\ClassGroup::where('is_active', true)->orderBy('day_of_week')->get()->take(6) as $cg)
+                    <x-portal-nav-link route="teacher.dashboard" label="Minhas Turmas & Reposições" icon="home" />
+                    <x-portal-nav-link route="intensives.index" label="Módulos Intensivos" icon="layers" />
+                    <div class="pt-3 pb-1 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">Chamadas Rápidas</div>
+                    @foreach(\App\Models\ClassGroup::where('is_active', true)->orderBy('day_of_week')->get()->take(8) as $cg)
                         <a href="{{ route('teacher.grid', $cg) }}"
                            class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition {{ request()->url() === route('teacher.grid', $cg) ? 'bg-brand-gold/25 text-brand-navy font-bold' : 'text-slate-600 hover:bg-slate-100' }}">
                             <span class="w-2 h-2 rounded-full bg-brand-teal shrink-0"></span>

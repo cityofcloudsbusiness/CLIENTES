@@ -25,10 +25,41 @@
                             Início: {{ $enrollment->start_date->format('d/m/Y') }} • Previsão de término: <strong>{{ $enrollment->expected_end_date?->format('d/m/Y') ?: '—' }}</strong> • Turma: {{ $enrollment->classGroup?->name ?: 'Individual' }}
                         </p>
                     </div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                         <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">{{ $stats['attendance_rate'] }}% Frequência</span>
                         <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">{{ $stats['progress_percent'] }}% Concluído</span>
+                        <a href="{{ route('reports.enrollment-pdf', $enrollment) }}" class="px-3 py-1 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">📄 Boletim PDF</a>
                     </div>
+                </div>
+
+                <!-- Boletim de Notas (Módulo e Participação) -->
+                @php $gStats = $enrollment->gradeStats(); @endphp
+                <div class="mt-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-sm font-extrabold text-brand-navy">Boletim de Notas (Módulos & Participação)</h3>
+                        @if($gStats['average'] !== null)
+                            <span class="px-3 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold">Média Geral: {{ number_format($gStats['average'], 1, ',', '.') }}</span>
+                        @endif
+                    </div>
+                    @if($enrollment->grades->isNotEmpty())
+                        <div class="grid md:grid-cols-2 gap-2.5">
+                            @foreach($enrollment->grades as $g)
+                                <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/70 flex items-center justify-between gap-3">
+                                    <div class="min-w-0">
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold {{ $g->typeBadgeClasses() }}">{{ $g->typeLabel() }}</span>
+                                        <span class="text-[10px] text-slate-400 ml-1">{{ $g->evaluated_date->format('d/m/Y') }}</span>
+                                        <p class="font-bold text-xs text-brand-navy mt-1">{{ $g->title }}</p>
+                                        @if($g->notes) <p class="text-[11px] text-slate-500 italic">"{{ $g->notes }}"</p> @endif
+                                    </div>
+                                    <span class="shrink-0 px-2.5 py-1 rounded-xl border font-extrabold text-sm {{ $g->scoreColorClass() }}">
+                                        {{ number_format((float)$g->score, 1, ',', '.') }}
+                                    </span>
+                                </div>
+                            @endforeach
+                        </div>
+                    @else
+                        <p class="text-xs text-slate-400">Nenhuma nota lançada neste curso até o momento.</p>
+                    @endif
                 </div>
 
                 <!-- Teacher Pedagogical Feedback / Needs -->

@@ -12,8 +12,9 @@
 !/sistema/.env.example
 !/sistema/.env.hostinger
 
-# Pacotes ZIP locais de deploy
+# Pacotes ZIP locais de deploy e backups JSON sensiveis
 /*.zip
+/backup/*.json
 
 # Temporarios e cache na raiz publica
 /hot

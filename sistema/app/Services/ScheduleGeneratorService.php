@@ -207,8 +207,8 @@ class ScheduleGeneratorService
                 }
             }
 
-            $resolvedDay = $dayOfWeek ?? $enrollment->day_of_week;
-            $resolvedTime = $startTime ?? $enrollment->start_time ?? '14:00';
+            $resolvedDay = $dayOfWeek !== null ? $dayOfWeek : (int) $enrollment->day_of_week;
+            $resolvedTime = ($startTime !== null && $startTime !== '') ? $startTime : ($enrollment->start_time ?: '14:00');
 
             // Lock all historical lessons that already have attendance marked
             $enrollment->lessons()
@@ -271,15 +271,71 @@ class ScheduleGeneratorService
             }
 
             $maxDate = $enrollment->lessons()->max('scheduled_date');
+            $resolvedEndDate = $maxDate
+                ? Carbon::parse($maxDate)->toDateString()
+                : $lastDate?->toDateString();
+
             $enrollment->update([
-                'expected_end_date' => $maxDate ?: $lastDate?->toDateString(),
+                'expected_end_date' => $resolvedEndDate,
             ]);
 
             return [
                 'preserved' => $preservedCount,
                 'generated' => $generated,
-                'expected_end_date' => $enrollment->expected_end_date?->toDateString(),
+                'expected_end_date' => $resolvedEndDate,
                 'skipped_holidays' => $skippedHolidays,
+            ];
+        });
+    }
+
+    /**
+     * Reschedule an ENTIRE ClassGroup to a new weekday, time, and starting module/lesson from a given date.
+     * Preserves all historical marked attendance for every student and recalculates all future lessons!
+     *
+     * @return array{students_updated: int, lessons_generated: int, expected_end_date: ?string}
+     */
+    public function rescheduleClassGroup(
+        ClassGroup $classGroup,
+        int $newDayOfWeek,
+        string $newStartTime,
+        int $fromSequence,
+        Carbon $effectiveDate,
+        ?string $note = null
+    ): array {
+        return DB::transaction(function () use ($classGroup, $newDayOfWeek, $newStartTime, $fromSequence, $effectiveDate, $note) {
+            $classGroup->update([
+                'day_of_week' => $newDayOfWeek,
+                'start_time' => $newStartTime,
+                'current_sequence_number' => max(1, $fromSequence),
+            ]);
+
+            $enrollments = $classGroup->activeEnrollments()->get();
+            $studentsUpdated = 0;
+            $totalGenerated = 0;
+            $latestEnd = null;
+
+            foreach ($enrollments as $enrollment) {
+                $res = $this->adjustScheduleForTransfer(
+                    enrollment: $enrollment,
+                    newClassGroupId: $classGroup->id,
+                    fromSequence: max(1, $fromSequence),
+                    effectiveDate: $effectiveDate,
+                    dayOfWeek: $newDayOfWeek,
+                    startTime: $newStartTime,
+                    note: $note ?: "Reajuste coletivo da turma {$classGroup->name}."
+                );
+
+                $studentsUpdated++;
+                $totalGenerated += $res['generated'];
+                if ($res['expected_end_date'] && (! $latestEnd || $res['expected_end_date'] > $latestEnd)) {
+                    $latestEnd = $res['expected_end_date'];
+                }
+            }
+
+            return [
+                'students_updated' => $studentsUpdated,
+                'lessons_generated' => $totalGenerated,
+                'expected_end_date' => $latestEnd,
             ];
         });
     }

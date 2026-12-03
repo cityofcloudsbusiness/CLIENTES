@@ -9,6 +9,8 @@ use App\Models\CurriculumTemplate;
 use App\Models\Enrollment;
 use App\Models\Handout;
 use App\Models\Holiday;
+use App\Models\IntensiveEnrollment;
+use App\Models\MakeupRequest;
 use App\Models\StudentLesson;
 use App\Models\StudentNeed;
 use App\Models\User;
@@ -31,6 +33,8 @@ class DashboardController extends Controller
                 StudentLesson::STATUS_ABSENT,
                 StudentLesson::STATUS_MAKEUP_SCHEDULED,
             ])->count(),
+            'pending_makeup_approvals' => MakeupRequest::where('status', MakeupRequest::STATUS_PENDING)->count(),
+            'active_intensives' => IntensiveEnrollment::where('status', IntensiveEnrollment::STATUS_ACTIVE)->count(),
             'open_needs' => StudentNeed::whereIn('status', [
                 StudentNeed::STATUS_OPEN,
                 StudentNeed::STATUS_IN_PROGRESS,

@@ -23,9 +23,12 @@ class StudentPortalController extends Controller
                 'classGroup.teacher',
                 'lessons',
                 'needs.teacher',
+                'grades.teacher',
             ])
             ->orderByDesc('created_at')
             ->get();
+
+        $intensives = $student->intensiveEnrollments()->with(['teacher', 'sessions'])->get();
 
         $courseIds = $enrollments->pluck('course_id')->unique();
 
@@ -52,6 +55,7 @@ class StudentPortalController extends Controller
         return view('student.dashboard', compact(
             'student',
             'enrollments',
+            'intensives',
             'handouts',
             'upcomingHolidays',
             'openNeeds'
@@ -67,9 +71,11 @@ class StudentPortalController extends Controller
             'classGroup.teacher',
             'lessons',
             'needs.teacher',
+            'grades.teacher',
         ]);
 
         $stats = $enrollment->attendanceStats();
+        $gradeStats = $enrollment->gradeStats();
         $missedLessons = $enrollment->lessons->whereIn('attendance_status', [
             StudentLesson::STATUS_ABSENT,
             StudentLesson::STATUS_MAKEUP_SCHEDULED,
@@ -81,7 +87,7 @@ class StudentPortalController extends Controller
             ->orderBy('start_date')
             ->get();
 
-        return view('student.schedule', compact('enrollment', 'stats', 'missedLessons', 'holidays'));
+        return view('student.schedule', compact('enrollment', 'stats', 'gradeStats', 'missedLessons', 'holidays'));
     }
 
     public function handouts(Request $request): View

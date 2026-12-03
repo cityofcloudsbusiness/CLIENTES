@@ -69,6 +69,45 @@ class Enrollment extends Model
         return $this->hasMany(StudentNeed::class)->latest();
     }
 
+    public function grades(): HasMany
+    {
+        return $this->hasMany(StudentGrade::class)->orderByDesc('evaluated_date')->orderByDesc('id');
+    }
+
+    public function makeupRequests(): HasMany
+    {
+        return $this->hasMany(MakeupRequest::class)->latest();
+    }
+
+    public function gradeStats(): array
+    {
+        $grades = $this->relationLoaded('grades') ? $this->grades : $this->grades()->get();
+        $count = $grades->count();
+
+        if ($count === 0) {
+            return [
+                'count' => 0,
+                'average' => null,
+                'module_average' => null,
+                'participation_average' => null,
+            ];
+        }
+
+        $normalize = fn (StudentGrade $g) => (float) $g->max_score > 0
+            ? ((float) $g->score / (float) $g->max_score) * 10
+            : (float) $g->score;
+
+        $moduleGrades = $grades->where('grade_type', StudentGrade::TYPE_MODULE);
+        $partGrades = $grades->where('grade_type', StudentGrade::TYPE_PARTICIPATION);
+
+        return [
+            'count' => $count,
+            'average' => round($grades->avg($normalize), 2),
+            'module_average' => $moduleGrades->isNotEmpty() ? round($moduleGrades->avg($normalize), 2) : null,
+            'participation_average' => $partGrades->isNotEmpty() ? round($partGrades->avg($normalize), 2) : null,
+        ];
+    }
+
     public function statusLabel(): string
     {
         return match ($this->status) {

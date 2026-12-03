@@ -30,8 +30,9 @@
             <a href="{{ route('home') }}" class="flex items-center gap-3">
                 <img src="{{ asset('images/logo-cni.png') }}" alt="CNI" class="h-10 w-auto">
             </a>
-            <div class="flex items-center gap-4">
+            <div class="flex items-center gap-3">
                 <a href="{{ route('home') }}" class="text-sm font-semibold text-slate-600 hover:text-brand-navy">← Todos os Cursos</a>
+                <a href="{{ route('courses.syllabus-pdf', $course) }}" class="px-4 py-2 rounded-full bg-rose-50 text-rose-700 font-bold text-xs hover:bg-rose-100 transition">📄 Baixar Ementa PDF</a>
                 <a href="{{ route('login') }}" class="px-5 py-2 rounded-full bg-[#FFC727] text-brand-navy font-bold text-sm hover:bg-[#F2B705] transition">Entrar no Portal</a>
             </div>
         </header>

@@ -24,6 +24,8 @@ class EnrollmentController extends Controller
             'curriculumTemplate.modules.lessons',
             'lessons',
             'needs.teacher',
+            'grades.teacher',
+            'makeupRequests.assignedTeacher',
         ]);
 
         $template = $enrollment->curriculumTemplate ?? $enrollment->course->curriculumTemplate;
@@ -43,17 +45,19 @@ class EnrollmentController extends Controller
             ->get();
 
         $stats = $enrollment->attendanceStats();
+        $gradeStats = $enrollment->gradeStats();
 
         return view('admin.enrollments.show', compact(
             'enrollment',
             'templateLessons',
             'sameCourseClasses',
-            'stats'
+            'stats',
+            'gradeStats'
         ));
     }
 
     /**
-     * Transfer student to another class OR jump forward/backward to a specific module/lesson,
+     * Transfer student to another class OR change weekday/time OR jump forward/backward to a specific module/lesson,
      * automatically recalculating all upcoming lessons while preserving attendance history!
      */
     public function adjustSchedule(Request $request, Enrollment $enrollment, ScheduleGeneratorService $scheduler): RedirectResponse
@@ -67,14 +71,20 @@ class EnrollmentController extends Controller
             'note' => ['nullable', 'string', 'max:500'],
         ]);
 
+        $dayOfWeek = array_key_exists('day_of_week', $data) && $data['day_of_week'] !== null && $data['day_of_week'] !== ''
+            ? (int) $data['day_of_week']
+            : null;
+        $startTime = ($data['start_time'] ?? null) ?: null;
+        $note = ($data['note'] ?? null) ?: 'Ajuste administrativo de turma/dia/módulo.';
+
         $result = $scheduler->adjustScheduleForTransfer(
             enrollment: $enrollment,
             newClassGroupId: ! empty($data['class_group_id']) ? (int) $data['class_group_id'] : null,
             fromSequence: (int) $data['from_sequence'],
             effectiveDate: Carbon::parse($data['effective_date']),
-            dayOfWeek: isset($data['day_of_week']) && $data['day_of_week'] !== '' ? (int) $data['day_of_week'] : null,
-            startTime: $data['start_time'] ?: null,
-            note: $data['note'] ?: 'Ajuste administrativo de turma/módulo.'
+            dayOfWeek: $dayOfWeek,
+            startTime: $startTime,
+            note: $note
         );
 
         $endStr = $result['expected_end_date']

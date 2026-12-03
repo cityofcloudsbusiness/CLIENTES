@@ -117,6 +117,21 @@ class User extends Authenticatable
         return $this->hasMany(StudentNeed::class, 'student_id');
     }
 
+    public function assignedMakeups(): HasMany
+    {
+        return $this->hasMany(MakeupRequest::class, 'assigned_teacher_id')->orderBy('scheduled_date');
+    }
+
+    public function intensiveEnrollments(): HasMany
+    {
+        return $this->hasMany(IntensiveEnrollment::class, 'student_id')->latest();
+    }
+
+    public function teachingIntensives(): HasMany
+    {
+        return $this->hasMany(IntensiveEnrollment::class, 'teacher_id')->latest();
+    }
+
     public function initials(): string
     {
         $parts = preg_split('/\s+/', trim($this->name)) ?: ['U'];

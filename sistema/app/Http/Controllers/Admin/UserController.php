@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use App\Models\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -15,17 +16,91 @@ class UserController extends Controller
     public function index(Request $request): View
     {
         $roleFilter = $request->query('role', 'all');
+        $search = trim((string) $request->query('q', ''));
 
         $users = User::query()
             ->when($roleFilter !== 'all', fn ($q) => $q->where('role', $roleFilter))
+            ->when($search !== '', function ($q) use ($search) {
+                $q->where(function ($sub) use ($search) {
+                    $sub->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%")
+                        ->orWhere('phone', 'like', "%{$search}%")
+                        ->orWhere('cpf', 'like', "%{$search}%");
+                });
+            })
             ->with(['students', 'teachingClasses'])
             ->orderBy('role')
             ->orderBy('name')
             ->get();
 
-        $allStudents = User::where('role', User::ROLE_STUDENT)->orderBy('name')->get();
+        $allStudents = User::where('role', User::ROLE_STUDENT)
+            ->orderBy('name')
+            ->get(['id', 'name', 'email', 'cpf', 'phone']);
 
-        return view('admin.users.index', compact('users', 'roleFilter', 'allStudents'));
+        return view('admin.users.index', compact('users', 'roleFilter', 'search', 'allStudents'));
+    }
+
+    public function updateGuardianStudents(Request $request, User $user): RedirectResponse
+    {
+        abort_unless($user->isGuardian(), 404);
+
+        $data = $request->validate([
+            'student_ids' => ['nullable', 'array'],
+            'student_ids.*' => ['exists:users,id'],
+            'relationship' => ['nullable', 'string', 'max:50'],
+        ]);
+
+        $rel = ($data['relationship'] ?? null) ?: 'Responsável';
+        $sync = [];
+        foreach ($data['student_ids'] ?? [] as $sid) {
+            $sync[$sid] = ['relationship' => $rel];
+        }
+
+        $user->students()->sync($sync);
+
+        return back()->with('success', "Alunos vinculados ao responsável {$user->name} atualizados com sucesso!");
+    }
+
+    public function searchStudents(Request $request): JsonResponse
+    {
+        $q = trim((string) $request->query('q', ''));
+
+        $students = User::query()
+            ->where('role', User::ROLE_STUDENT)
+            ->when($q !== '', function ($query) use ($q) {
+                $query->where(function ($sub) use ($q) {
+                    $sub->where('name', 'like', "%{$q}%")
+                        ->orWhere('email', 'like', "%{$q}%")
+                        ->orWhere('cpf', 'like', "%{$q}%")
+                        ->orWhere('phone', 'like', "%{$q}%");
+                });
+            })
+            ->orderBy('name')
+            ->limit(30)
+            ->get(['id', 'name', 'email', 'cpf', 'phone']);
+
+        return response()->json($students);
+    }
+
+    public function searchGuardians(Request $request): JsonResponse
+    {
+        $q = trim((string) $request->query('q', ''));
+
+        $guardians = User::query()
+            ->where('role', User::ROLE_GUARDIAN)
+            ->when($q !== '', function ($query) use ($q) {
+                $query->where(function ($sub) use ($q) {
+                    $sub->where('name', 'like', "%{$q}%")
+                        ->orWhere('email', 'like', "%{$q}%")
+                        ->orWhere('cpf', 'like', "%{$q}%")
+                        ->orWhere('phone', 'like', "%{$q}%");
+                });
+            })
+            ->orderBy('name')
+            ->limit(30)
+            ->get(['id', 'name', 'email', 'cpf', 'phone']);
+
+        return response()->json($guardians);
     }
 
     public function store(Request $request): RedirectResponse

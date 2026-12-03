@@ -7,8 +7,9 @@ DirectoryIndex index.php
 
     RewriteEngine On
 
-    # Bloqueia acesso web direto a pasta interna do Laravel, arquivos de configuracao, build e zips
+    # Bloqueia acesso web direto a pasta interna do Laravel, backups JSON, arquivos de configuracao, build e zips
     RewriteRule ^sistema(/.*)?$ - [F,L,NC]
+    RewriteRule ^backup(/.*)?$ - [F,L,NC]
     RewriteRule ^node_modules(/.*)?$ - [F,L,NC]
     RewriteRule ^(package(-lock)?\.json|vite\.config\.js|composer\.(json|lock)|artisan|AGENTS\.md|CLAUDE\.md|README.*\.md)$ - [F,L,NC]
     RewriteRule \.(zip|sql|sqlite|log|env|bak)$ - [F,L,NC]
