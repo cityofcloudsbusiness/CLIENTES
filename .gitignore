@@ -1,0 +1,46 @@
+# Dependencias
+/node_modules/
+/sistema/node_modules/
+/sistema/vendor/
+
+# Variaveis de ambiente
+.env
+.env.*
+!.env.example
+/sistema/.env
+/sistema/.env.*
+!/sistema/.env.example
+!/sistema/.env.hostinger
+
+# Pacotes ZIP locais de deploy
+/*.zip
+
+# Temporarios e cache na raiz publica
+/hot
+/storage
+/fonts-manifest.dev.json
+
+# Storage e logs do Laravel
+/sistema/storage/*.key
+/sistema/storage/pail
+/sistema/storage/logs/*.log
+/sistema/storage/framework/cache/data/*
+!/sistema/storage/framework/cache/data/.gitignore
+/sistema/storage/framework/sessions/*
+!/sistema/storage/framework/sessions/.gitignore
+/sistema/storage/framework/views/*
+!/sistema/storage/framework/views/.gitignore
+/sistema/database/database.sqlite
+
+# IDEs / Sistema
+*.log
+.DS_Store
+Thumbs.db
+/.idea
+/.vscode
+/.cursor/
+/.codex
+/.phpunit.cache
+.phpunit.result.cache
+/auth.json
+/sistema/auth.json
