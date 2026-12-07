@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Paleta Animal Lab + Referência Visual (Image 1) */
+  --color-lab-midnight: #050E36;
+  --color-lab-navy: #0B194D;
+  --color-lab-royal: #233876;
+  --color-lab-sky: #0B8DF5;
+  --color-lab-sky-hover: #0574CF;
+  --color-lab-ice: #F4F7FC;
+  --color-lab-paper: #EAF1FB;
+  --color-lab-drop: #C24124;
+  --color-lab-ink: #081235;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #050E36;
+  color: #081235;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #FFFFFF;
+  color: #081235;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar personalizada Animal Lab */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050E36;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0B8DF5;
+  border-radius: 9999px;
+  border: 2px solid #050E36;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2E9FF9;
+}
