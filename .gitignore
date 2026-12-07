@@ -1,0 +1,21 @@
+# Dependências e diretórios temporários de desenvolvimento
+node_modules/
+.next/
+out/
+tsconfig.tsbuildinfo
+
+# Variáveis de ambiente e logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# Sistema operacional / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+
+# NOTA HOSTINGER (raiz = public_html):
+# Os arquivos estáticos gerados pelo `npm run build` na raiz
+# (index.html, 404.html, 404/, _next/, images/, robots.txt, sitemap.xml, .htaccess)
+# são propositalmente VERSIONADOS no Git para funcionar imediatamente no public_html via git push.

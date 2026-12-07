@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Paleta Oficial Dog Clin Veterinária (Araguari - MG) */
+  --color-dc-blue: #1D3FD1;
+  --color-dc-blue-dark: #152D9C;
+  --color-dc-indigo: #1A1D5C;
+  --color-dc-indigo-deep: #11133E;
+  --color-dc-yellow: #FFD400;
+  --color-dc-yellow-hover: #EBC300;
+  --color-dc-cream: #FFFDF5;
+  --color-dc-ice: #F3F6FF;
+  --color-dc-red: #E53935;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #11133E;
+  color: #1A1D5C;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #FFFDF5;
+  color: #1A1D5C;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar Dog Clin */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #11133E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1D3FD1;
+  border-radius: 9999px;
+  border: 2px solid #11133E;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FFD400;
+}
