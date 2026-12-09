@@ -1,0 +1,19 @@
+# Dependências e diretórios temporários de build
+node_modules/
+.next/
+out/
+
+# Variáveis de ambiente e logs
+.env
+.env.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# TypeScript / OS
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+
+# OBS: Os arquivos estáticos sincronizados na raiz (index.html, 404.html, _next/, images/, robots.txt, sitemap.xml)
+# são mantidos versionados propositalmente para deploy direto no public_html da Hostinger via Git.

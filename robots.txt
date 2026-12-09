@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://siteteste3.cityofclouds.com.br/sitemap.xml
