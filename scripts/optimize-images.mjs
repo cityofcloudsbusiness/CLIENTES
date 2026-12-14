@@ -3,7 +3,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const rawDir = path.resolve('src/assets/raw');
-const outDir = path.resolve('public/images');
+const outDir = path.resolve('images');
 
 await fs.mkdir(outDir, { recursive: true });
 
