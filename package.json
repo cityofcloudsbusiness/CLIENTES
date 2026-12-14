@@ -1,0 +1,19 @@
+{
+  "name": "instituto-giovanna-ari",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "optimize-images": "node scripts/optimize-images.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5",
+    "vite": "^6.1.0"
+  },
+  "dependencies": {
+    "google-antigravity": "file:../../../../AppData/Local/Programs/Antigravity IDE/resources/app/extensions/agy"
+  }
+}
