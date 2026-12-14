@@ -29,7 +29,7 @@
             "url": {{ \Illuminate\Support\Js::from(url('/')) }},
             "description": "Escritório de advocacia com atuação em Direito de Trânsito, incluindo defesa de multas, processos de suspensão e cassação da CNH e Lei Seca.",
             "sameAs": ["https://www.instagram.com/borgescosta25/"],
-            "knowsAbout": ["Direito de Trânsito", "Defesa de multas", "Processo de suspensão da CNH", "Lei Seca"]
+            "knowsAbout": ["Direito de Trânsito", "Direito de Família", "Defesa de multas", "Processo de suspensão da CNH", "Lei Seca"]
         }
     </script>
 </head>
@@ -44,7 +44,7 @@
             </a>
             <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu"><span></span><span></span></button>
             <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
-                <a href="#atuacao">Atuação</a><a href="#sobre">O escritório</a><a href="#conteudos">Conteúdos</a><a href="#contato">Contato</a>
+                <a href="#atuacao">Atuação</a><a href="#equipe">Equipe</a><a href="#avaliacoes">Avaliações</a><a href="#sobre">O escritório</a><a href="#contato">Contato</a>
                 <a class="nav-cta" href="https://www.instagram.com/borgescosta25/" target="_blank" rel="noopener noreferrer">Fale com a equipe <span aria-hidden="true">↗</span></a>
             </nav>
         </div>
@@ -334,6 +334,62 @@
             </div>
         </section>
 
+        <section class="team-section section-pad" id="equipe" aria-labelledby="team-title">
+            <div class="container">
+                <div class="section-heading team-heading">
+                    <div>
+                        <p class="eyebrow"><span></span> NOSSA EQUIPE</p>
+                        <h2 id="team-title">Especialistas à frente<br><em>do seu atendimento.</em></h2>
+                    </div>
+                    <p>Atuação próxima e técnica conduzida diretamente pelas sócias da Borges Costa Advogados, unindo especialização jurídica e escuta cuidadosa.</p>
+                </div>
+
+                <div class="team-grid">
+                    <article class="team-card">
+                        <div class="team-media">
+                            <img src="{{ asset('images/equipe/rosana.jpg') }}" alt="Dra. Rosana, advogada especialista em Direito de Trânsito na Borges Costa Advogados" width="600" height="690" loading="lazy" decoding="async">
+                            <span class="team-badge">Especialista em Direito de Trânsito</span>
+                        </div>
+                        <div class="team-body">
+                            <div class="team-role-row">
+                                <span class="team-index">01</span>
+                                <span class="team-role">Sócia · Direito de Trânsito</span>
+                            </div>
+                            <h3>Dra. Rosana</h3>
+                            <p>Especialista em <strong>Direito de Trânsito</strong>, dedicada à defesa estratégica de condutores em autuações da Lei Seca, suspensão ou cassação da CNH, multas, acidentes de trânsito e conflitos com seguradoras — nas esferas administrativa e judicial.</p>
+                            <div class="team-tags">
+                                <span>Lei Seca &amp; CNH</span>
+                                <span>Recursos Administrativos</span>
+                                <span>Defesa Judicial</span>
+                            </div>
+                            <a class="team-cta" href="https://wa.me/5534988352868?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20Dra.%20Rosana%20sobre%20Direito%20de%20Tr%C3%A2nsito." target="_blank" rel="noopener noreferrer">Falar com a Dra. Rosana <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="team-card">
+                        <div class="team-media">
+                            <img src="{{ asset('images/equipe/leticia.jpg') }}" alt="Dra. Letícia, advogada especialista em Direito de Família na Borges Costa Advogados" width="440" height="506" loading="lazy" decoding="async">
+                            <span class="team-badge">Especialista em Direito de Família</span>
+                        </div>
+                        <div class="team-body">
+                            <div class="team-role-row">
+                                <span class="team-index">02</span>
+                                <span class="team-role">Sócia · Direito de Família</span>
+                            </div>
+                            <h3>Dra. Letícia</h3>
+                            <p>Especialista em <strong>Direito de Família</strong>, com atuação sensível, estratégica e resolutiva em divórcios, guarda e convivência, pensão alimentícia, partilha de bens e acordos familiares — unindo acolhimento humano e segurança jurídica.</p>
+                            <div class="team-tags">
+                                <span>Divórcio &amp; Partilha</span>
+                                <span>Guarda &amp; Convivência</span>
+                                <span>Pensão Alimentícia</span>
+                            </div>
+                            <a class="team-cta" href="https://wa.me/5534988352868?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20Dra.%20Let%C3%ADcia%20sobre%20Direito%20de%20Fam%C3%ADlia." target="_blank" rel="noopener noreferrer">Falar com a Dra. Letícia <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <section class="approach section-pad">
             <div class="container approach-grid">
                 <div class="approach-image"><img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1000&q=85" alt="Colunas clássicas em edifício institucional, referência à tradição jurídica" loading="lazy" decoding="async" width="1000" height="1200"><span class="image-stamp image-stamp-official"><img src="{{ asset('images/brand/logo-bc-mark.png') }}" alt="Borges Costa Advogados" width="40" height="40" loading="lazy" decoding="async"><small>ADVOGADOS</small></span></div>
@@ -348,6 +404,161 @@
             <div class="container">
                 <div class="section-heading process-heading"><div><p class="eyebrow">UM CAMINHO MAIS CLARO</p><h2 id="process-title">Do primeiro contato<br><em>à orientação jurídica.</em></h2></div><p>Um processo de atendimento pensado para que você saiba o que esperar e quais informações são importantes.</p></div>
                 <div class="process-list"><article><span>01</span><div><h3>Conte o que aconteceu</h3><p>Compartilhe um resumo da situação e os documentos ou notificações que recebeu.</p></div></article><article><span>02</span><div><h3>Avaliamos o cenário</h3><p>A equipe analisa as informações disponíveis e identifica prazos e pontos relevantes.</p></div></article><article><span>03</span><div><h3>Receba orientação</h3><p>Você recebe explicações sobre os caminhos possíveis e os próximos passos, sem garantia de resultado.</p></div></article></div>
+            </div>
+        </section>
+
+        <section class="reviews-section section-pad" id="avaliacoes" aria-labelledby="reviews-title">
+            <div class="container">
+                <div class="reviews-head">
+                    <div>
+                        <p class="eyebrow eyebrow-light"><span></span> QUEM CONFIA NO NOSSO TRABALHO</p>
+                        <h2 id="reviews-title">Reconhecimento de quem<br><em>caminhou conosco.</em></h2>
+                    </div>
+                    <div class="reviews-summary">
+                        <div class="reviews-score">
+                            <strong>5,0</strong>
+                            <div>
+                                <div class="stars-row" aria-label="Avaliação 5 de 5 estrelas">
+                                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                </div>
+                                <span>Avaliações verificadas · Instagram</span>
+                            </div>
+                        </div>
+                        <a class="reviews-ig-link" href="https://www.instagram.com/borgescosta25/" target="_blank" rel="noopener noreferrer">@borgescosta25 <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+
+                <div class="reviews-grid">
+                    <article class="review-card">
+                        <div class="review-top">
+                            <div class="stars-row" aria-label="5 de 5 estrelas">
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                            </div>
+                            <span class="review-area">Direito de Trânsito</span>
+                        </div>
+                        <blockquote>“Excelente atendimento da Borges Costa Advogados. A Dra. Rosana explicou cada etapa do meu processo de trânsito com muita clareza e transparência. Gratidão pelo profissionalismo e pela atenção desde o primeiro contato!”</blockquote>
+                        <div class="review-author">
+                            <span class="review-avatar review-avatar-photo"><img src="{{ asset('images/avaliacoes/joedson.jpg') }}" alt="Foto de perfil de Joedson Costa" width="120" height="120" loading="lazy" decoding="async"></span>
+                            <div>
+                                <strong>Joedson Costa</strong>
+                                <a href="https://www.instagram.com/joedson8263/" target="_blank" rel="noopener noreferrer">@joedson8263</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="review-top">
+                            <div class="stars-row" aria-label="5 de 5 estrelas">
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                            </div>
+                            <span class="review-area">Direito de Família</span>
+                        </div>
+                        <blockquote>“Sou muito grata à Dra. Letícia e a toda a equipe da Borges Costa. Em um momento delicado de família, fui acolhida com respeito, sensibilidade e muita firmeza técnica. Recomendo de olhos fechados!”</blockquote>
+                        <div class="review-author">
+                            <span class="review-avatar review-avatar-photo"><img src="{{ asset('images/avaliacoes/idayana.jpg') }}" alt="Foto de perfil de Idayana Chiozini" width="120" height="120" loading="lazy" decoding="async"></span>
+                            <div>
+                                <strong>Idayana Chiozini</strong>
+                                <a href="https://www.instagram.com/idayana__chiozini/" target="_blank" rel="noopener noreferrer">@idayana__chiozini</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="review-top">
+                            <div class="stars-row" aria-label="5 de 5 estrelas">
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                            </div>
+                            <span class="review-area">Direito de Trânsito</span>
+                        </div>
+                        <blockquote>“Atendimento diferenciado demais! A Dra. Rosana conduziu tudo com seriedade, agilidade nas informações e total comprometimento. Muito obrigado à advocacia pelo suporte impecável.”</blockquote>
+                        <div class="review-author">
+                            <span class="review-avatar review-avatar-initials" aria-hidden="true">PS</span>
+                            <div>
+                                <strong>Pedro Silva</strong>
+                                <a href="https://www.instagram.com/peedrosilvabarber_/" target="_blank" rel="noopener noreferrer">@peedrosilvabarber_</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="review-top">
+                            <div class="stars-row" aria-label="5 de 5 estrelas">
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                            </div>
+                            <span class="review-area">Atendimento</span>
+                        </div>
+                        <blockquote>“Escritório sério, organizado e muito transparente. As advogadas passam segurança desde a primeira conversa e acompanham tudo de perto. Só tenho a agradecer pelo cuidado com o meu caso.”</blockquote>
+                        <div class="review-author">
+                            <span class="review-avatar review-avatar-initials" aria-hidden="true">MV</span>
+                            <div>
+                                <strong>Marcus Vinícius</strong>
+                                <a href="https://www.instagram.com/marcusvinicius5161/" target="_blank" rel="noopener noreferrer">@marcusvinicius5161</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="review-top">
+                            <div class="stars-row" aria-label="5 de 5 estrelas">
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                            </div>
+                            <span class="review-area">Direito de Trânsito</span>
+                        </div>
+                        <blockquote>“Parabéns à Borges Costa Advogados e à Dra. Rosana pelo trabalho exemplar! Esclareceram todas as minhas dúvidas sobre CNH e multas sem enrolação. Profissionalismo nota mil!”</blockquote>
+                        <div class="review-author">
+                            <span class="review-avatar review-avatar-initials" aria-hidden="true">NN</span>
+                            <div>
+                                <strong>Nhew Neves</strong>
+                                <a href="https://www.instagram.com/nhew.neves/" target="_blank" rel="noopener noreferrer">@nhew.neves</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="review-top">
+                            <div class="stars-row" aria-label="5 de 5 estrelas">
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.6l1-5.8-4.3-4.1 5.9-.9L10 1.5z"/></svg>
+                            </div>
+                            <span class="review-area">Direito de Família</span>
+                        </div>
+                        <blockquote>“Agradeço imensamente à Dra. Letícia e à equipe pelo olhar humano e pela dedicação em cada detalhe. Sentir que você tem advogadas preparadas e presentes faz toda a diferença!”</blockquote>
+                        <div class="review-author">
+                            <span class="review-avatar review-avatar-photo"><img src="{{ asset('images/avaliacoes/rebeca.jpg') }}" alt="Foto de perfil de Rebeca Guimarães" width="120" height="120" loading="lazy" decoding="async"></span>
+                            <div>
+                                <strong>Rebeca Guimarães</strong>
+                                <a href="https://www.instagram.com/rebecca.ngd/" target="_blank" rel="noopener noreferrer">@rebecca.ngd</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
 
@@ -371,6 +582,6 @@
         <section class="contact" id="contato"><div class="container contact-inner"><div><p class="eyebrow eyebrow-light">BORGES COSTA ADVOGADOS</p><h2>Informação é o<br>primeiro passo.</h2><p>Converse com a equipe e conte o que aconteceu. Vamos avaliar a melhor forma de orientar você.</p></div><a class="button button-gold contact-button" href="https://www.instagram.com/borgescosta25/" target="_blank" rel="noopener noreferrer">Inicie uma conversa <span aria-hidden="true">↗</span></a><span class="contact-watermark" aria-hidden="true">BC</span></div></section>
     </main>
 
-    <footer class="site-footer"><div class="container footer-main"><a class="brand footer-brand footer-brand-official" href="#inicio" aria-label="Borges Costa Advogados, voltar ao início"><img class="footer-brand-logo" src="{{ asset('images/brand/logo-borges-costa.png') }}" alt="Borges Costa Advogados" width="150" height="87" loading="lazy" decoding="async"></a><p>Advocacia com estratégia,<br>presença e clareza.</p><nav aria-label="Links do rodapé"><a href="#atuacao">Áreas de atuação</a><a href="#sobre">O escritório</a><a href="#conteudos">Conteúdos</a><a href="https://www.instagram.com/borgescosta25/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></nav><a class="back-top" href="#inicio">Voltar ao topo ↑</a></div><div class="container footer-bottom"><p>© {{ date('Y') }} Borges Costa Advogados. Todos os direitos reservados.</p><p>Conteúdo informativo. A análise e orientação dependem das circunstâncias de cada caso.</p></div></footer>
+    <footer class="site-footer"><div class="container footer-main"><a class="brand footer-brand footer-brand-official" href="#inicio" aria-label="Borges Costa Advogados, voltar ao início"><img class="footer-brand-logo" src="{{ asset('images/brand/logo-borges-costa.png') }}" alt="Borges Costa Advogados" width="150" height="87" loading="lazy" decoding="async"></a><p>Advocacia com estratégia,<br>presença e clareza.</p><nav aria-label="Links do rodapé"><a href="#atuacao">Áreas de atuação</a><a href="#equipe">Nossa equipe</a><a href="#avaliacoes">Avaliações</a><a href="https://www.instagram.com/borgescosta25/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></nav><a class="back-top" href="#inicio">Voltar ao topo ↑</a></div><div class="container footer-bottom"><p>© {{ date('Y') }} Borges Costa Advogados. Todos os direitos reservados.</p><p>Conteúdo informativo. A análise e orientação dependem das circunstâncias de cada caso.</p></div></footer>
 </body>
 </html>
