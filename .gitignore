@@ -1,0 +1,37 @@
+# Dependencias
+/node_modules/
+/MAIN/node_modules/
+/MAIN/vendor/
+
+# Variaveis de ambiente
+.env
+.env.*
+!.env.example
+/MAIN/.env
+/MAIN/.env.*
+!/MAIN/.env.example
+
+# Temporarios na raiz publica
+/hot
+/storage
+/fonts-manifest.dev.json
+
+# Storage e cache gerados pelo Laravel
+/MAIN/storage/*.key
+/MAIN/storage/logs/*.log
+/MAIN/storage/framework/cache/data/*
+!/MAIN/storage/framework/cache/data/.gitignore
+/MAIN/storage/framework/sessions/*
+!/MAIN/storage/framework/sessions/.gitignore
+/MAIN/storage/framework/views/*.php
+/MAIN/storage/pail
+/MAIN/bootstrap/cache/*.php
+
+# Sistema / IDE
+*.log
+.DS_Store
+Thumbs.db
+/.idea
+/.vscode
+/.phpunit.cache
+.phpunit.result.cache

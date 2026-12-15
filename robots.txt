@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /MAIN/
+Disallow: /storage/
+
+Sitemap: https://marianaribas.cityofclouds.com.br/sitemap.xml
