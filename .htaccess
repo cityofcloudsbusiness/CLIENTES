@@ -1,79 +1,75 @@
-DirectoryIndex index.php
+# ==============================================================================
+# Espaço Mariana Ribas — Configuração Hostinger (public_html via GitHub)
+# Domínio: https://marianaribas.cityofclouds.com.br
+# ==============================================================================
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
-    <IfModule mod_negotiation.c>
-        Options -MultiViews -Indexes
-    </IfModule>
+  RewriteEngine On
 
-    RewriteEngine On
+  # 1. Preserva validação SSL automática (Let's Encrypt / Hostinger)
+  RewriteRule ^\.well-known/ - [L]
 
-    # Bloqueia acesso web direto a pasta interna do Laravel e arquivos de configuracao/build
-    RewriteRule ^MAIN(/.*)?$ - [F,L,NC]
-    RewriteRule ^node_modules(/.*)?$ - [F,L,NC]
-    RewriteRule ^(package(-lock)?\.json|vite\.config\.js|composer\.(json|lock)|artisan)$ - [F,L,NC]
+  # 2. Força HTTPS em produção
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-    # Bloqueia acesso a arquivos/pastas ocultas (.git, .env, .htaccess), mantendo .well-known para SSL
-    RewriteCond %{REQUEST_URI} !^/\.well-known/
-    RewriteRule (^|/)\. - [F,L]
+  # 3. Bloqueia acesso web a diretórios de código-fonte, build e dependências
+  RewriteRule ^(src|public|scripts|node_modules|\.next|out)(/|$) - [F,L,NC]
 
-    # Handle Authorization Header
-    RewriteCond %{HTTP:Authorization} .
-    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+  # 4. Bloqueia arquivos de configuração e metadados do projeto
+  RewriteRule ^(package\.json|package-lock\.json|next\.config\.ts|next-env\.d\.ts|tsconfig\.json|tsconfig\.tsbuildinfo|postcss\.config\.mjs|README\.md)$ - [F,L,NC]
 
-    # Handle X-XSRF-Token Header
-    RewriteCond %{HTTP:x-xsrf-token} .
-    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+  # 5. Bloqueia arquivos e pastas ocultas (.git, .env, .htaccess, etc.), exceto .well-known
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
 
-    # Redirect Trailing Slashes If Not A Folder...
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_URI} (.+)/$
-    RewriteRule ^ %1 [L,R=301]
-
-    # Send Requests To Front Controller...
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteRule ^ index.php [L]
+  # 6. Roteamento limpo de arquivos estáticos (Next.js static export)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.*)$ $1.html [L]
 </IfModule>
 
-# Modern MIME types
 <IfModule mod_mime.c>
-    AddType image/webp .webp
-    AddType font/woff2 .woff2
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
 </IfModule>
 
-# Brotli compression (when available)
-<IfModule mod_brotli.c>
-    AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
-</IfModule>
-
-# Gzip compression
-<IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
-</IfModule>
-
-# Long-term browser caching for static assets
-<IfModule mod_expires.c>
-    ExpiresActive On
-    ExpiresDefault "access plus 1 month"
-    ExpiresByType text/html "access plus 0 seconds"
-    ExpiresByType application/xml "access plus 1 hour"
-    ExpiresByType text/css "access plus 1 year"
-    ExpiresByType application/javascript "access plus 1 year"
-    ExpiresByType image/webp "access plus 1 year"
-    ExpiresByType image/jpeg "access plus 1 year"
-    ExpiresByType image/png "access plus 1 year"
-    ExpiresByType image/svg+xml "access plus 1 year"
-    ExpiresByType image/x-icon "access plus 1 year"
-    ExpiresByType font/woff2 "access plus 1 year"
-</IfModule>
-
-# Cache-Control & Security Headers
+# ==============================================================================
+# Cabeçalhos de Segurança e Cache
+# ==============================================================================
 <IfModule mod_headers.c>
-    Header always set X-Content-Type-Options "nosniff"
-    Header always set Referrer-Policy "strict-origin-when-cross-origin"
-    Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
 
-    <FilesMatch "\.(css|js|webp|jpg|jpeg|png|svg|ico|woff2)$">
-        Header set Cache-Control "public, max-age=31536000, immutable"
-    </FilesMatch>
+  # Cache longo e imutável para chunks versionados do Next.js
+  <FilesMatch "\.(js|css|woff2|woff|ttf|eot)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Cache de 1 ano para imagens otimizadas
+  <FilesMatch "\.(png|jpe?g|webp|svg|ico|gif)$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+
+  # HTML sempre revalidado para refletir novos deploys via git push imediatamente
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# ==============================================================================
+# Compressão Brotli / GZIP (Performance)
+# ==============================================================================
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
 </IfModule>

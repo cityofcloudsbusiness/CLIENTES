@@ -1,37 +1,21 @@
-# Dependencias
-/node_modules/
-/MAIN/node_modules/
-/MAIN/vendor/
+# Dependências e diretórios temporários de desenvolvimento
+node_modules/
+.next/
+out/
+tsconfig.tsbuildinfo
 
-# Variaveis de ambiente
+# Variáveis de ambiente e logs
 .env
 .env.*
-!.env.example
-/MAIN/.env
-/MAIN/.env.*
-!/MAIN/.env.example
-
-# Temporarios na raiz publica
-/hot
-/storage
-/fonts-manifest.dev.json
-
-# Storage e cache gerados pelo Laravel
-/MAIN/storage/*.key
-/MAIN/storage/logs/*.log
-/MAIN/storage/framework/cache/data/*
-!/MAIN/storage/framework/cache/data/.gitignore
-/MAIN/storage/framework/sessions/*
-!/MAIN/storage/framework/sessions/.gitignore
-/MAIN/storage/framework/views/*.php
-/MAIN/storage/pail
-/MAIN/bootstrap/cache/*.php
-
-# Sistema / IDE
 *.log
+npm-debug.log*
+
+# Sistema operacional / IDE
 .DS_Store
 Thumbs.db
-/.idea
-/.vscode
-/.phpunit.cache
-.phpunit.result.cache
+.vscode/
+
+# NOTA HOSTINGER (raiz = public_html):
+# Os arquivos estáticos gerados pelo `npm run build` na raiz
+# (index.html, 404.html, 404/, _next/, images/, robots.txt, sitemap.xml, favicons, .htaccess)
+# são propositalmente VERSIONADOS no Git para funcionar imediatamente no public_html via git push.

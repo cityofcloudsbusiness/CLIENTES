@@ -1,0 +1,5 @@
+:HL["/_next/static/css/a68dfa00c40dc8fe.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap","style"]
+:HL["/images/opt/hero-desktop.webp","image",{"fetchPriority":"high","media":"(min-width: 768px)"}]
+:HL["/images/opt/hero-mobile.webp","image",{"fetchPriority":"high","media":"(max-width: 767px)"}]
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"_not-found","param":null,"prefetchHints":4160,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"yHhulW-p3MI0i55isTXv1"}
