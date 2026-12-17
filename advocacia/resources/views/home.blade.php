@@ -469,7 +469,7 @@
                         <div class="review-author">
                             <span class="review-avatar review-avatar-photo"><img src="{{ asset('images/avaliacoes/idayana.jpg') }}" alt="Foto de perfil de Idayana Chiozini" width="120" height="120" loading="lazy" decoding="async"></span>
                             <div>
-                                <strong>Idayana Chiozini</strong>
+                                <strong>Leticia nobrega</strong>
                                 <a href="https://www.instagram.com/idayana__chiozini/" target="_blank" rel="noopener noreferrer">@idayana__chiozini</a>
                             </div>
                         </div>
