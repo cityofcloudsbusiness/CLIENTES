@@ -467,8 +467,8 @@
                         </div>
                         <blockquote>“Sou muito grata à Dra. Letícia e a toda a equipe da Borges Costa. Em um momento delicado de família, fui acolhida com respeito, sensibilidade e muita firmeza técnica. Recomendo de olhos fechados!”</blockquote>
                         <div class="review-author">
-                            <span class="review-avatar review-avatar-photo"><img src="{{ asset('images/acoes/valialdayana.jpg') }}" alt="Foto de perfil de Idayana Chiozini" width="120" height="120" loading="lazy" decoding="async"></span>
-                            <div>
+                           <span class="review-avatar review-avatar-initials" aria-hidden="true">LN</span><div>
+
                                 <strong>Leticia nobrega</strong>
                                 <a href="https://www.instagram.com/leticia_nobrega/" target="_blank" rel="">@leticia_nobrega</a>
                             </div>
