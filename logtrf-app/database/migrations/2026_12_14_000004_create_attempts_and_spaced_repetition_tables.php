@@ -26,9 +26,9 @@ return new class extends Migration
             $table->timestamp('completed_at');
             $table->timestamps();
 
-            $table->index(['user_id', 'challenge_id']);
-            $table->index(['user_id', 'completed_at']);
-            $table->index(['challenge_id', 'is_correct', 'completed_at']);
+            $table->index(['user_id', 'challenge_id'], 'ca_user_challenge_idx');
+            $table->index(['user_id', 'completed_at'], 'ca_user_completed_idx');
+            $table->index(['challenge_id', 'is_correct', 'completed_at'], 'ca_challenge_correct_completed_idx');
         });
 
         Schema::create('spaced_repetition_items', function (Blueprint $table): void {
@@ -46,9 +46,9 @@ return new class extends Migration
             $table->boolean('retained_day_30')->nullable();
             $table->timestamps();
 
-            $table->unique(['user_id', 'challenge_id']);
-            $table->index(['user_id', 'next_review_at']);
-            $table->index(['stage', 'retained_day_7', 'retained_day_30']);
+            $table->unique(['user_id', 'challenge_id'], 'sri_user_challenge_unique');
+            $table->index(['user_id', 'next_review_at'], 'sri_user_next_review_idx');
+            $table->index(['stage', 'retained_day_7', 'retained_day_30'], 'sri_stage_retention_idx');
         });
     }
 
