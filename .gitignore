@@ -1,0 +1,57 @@
+# Dependencias
+/node_modules/
+/logtrf-app/node_modules/
+/logtrf-app/vendor/
+
+# Variaveis de ambiente (NUNCA versionar segredos!)
+.env
+.env.*
+!.env.example
+!.env.production.example
+/logtrf-app/.env
+/logtrf-app/.env.*
+!/logtrf-app/.env.example
+!/logtrf-app/.env.production.example
+
+# Banco local SQLite (preserva os dados reais de producao entre git push!)
+/logtrf-app/database/*.sqlite
+/logtrf-app/database/*.sqlite-journal
+/logtrf-app/database/*.sqlite-wal
+/logtrf-app/database/*.sqlite-shm
+
+# Temporarios na raiz publica (build/ FICA versionado para deploy automatico na Hostinger!)
+/hot
+/storage
+/fonts-manifest.dev.json
+
+# Storage e caches temporarios do Laravel
+/logtrf-app/storage/*.key
+/logtrf-app/storage/pail
+/logtrf-app/storage/logs/*.log
+/logtrf-app/storage/framework/cache/data/*
+!/logtrf-app/storage/framework/cache/data/.gitignore
+/logtrf-app/storage/framework/sessions/*
+!/logtrf-app/storage/framework/sessions/.gitignore
+/logtrf-app/storage/framework/views/*.php
+/logtrf-app/bootstrap/cache/*.php
+
+# Ferramentas de desenvolvimento, testes e sistema
+*.log
+.DS_Store
+Thumbs.db
+.phpactor.json
+.phpunit.result.cache
+/.phpunit.cache
+/logtrf-app/.phpunit.result.cache
+/logtrf-app/.phpunit.cache
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.vscode
+/.zed
+/.claude/
+/auth.json
+_ide_helper.php
+Homestead.json
+Homestead.yaml

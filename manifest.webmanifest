@@ -1,0 +1,19 @@
+{
+  "name": "LOG TRF – Segurança em Jogo",
+  "short_name": "Segurança em Jogo",
+  "description": "Plataforma gamificada de aprendizagem contínua em Segurança do Trabalho e Direção Defensiva – Uberlândia Refrescos / Coca-Cola",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#1E1E1E",
+  "theme_color": "#F40009",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/icons/icon-logtrf.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
