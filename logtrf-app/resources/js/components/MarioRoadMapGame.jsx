@@ -929,49 +929,18 @@ export function MarioRoadMapGame({
 
     const isNearEcoZone = (nx, ny) => Math.hypot(nx - ECO_ZONE_POS.x, ny - ECO_ZONE_POS.y) <= 0.145;
 
-    const handlePointerDown = (e) => {
-        setHasInteracted(true);
-        const pos = getPointerNorm(e.clientX, e.clientY);
-        if (!pos) {
-            return;
-        }
-
-        if (isNearEcoZone(pos.nx, pos.ny)) {
-            driveToEcoZone();
-            return;
-        }
-
-        const hitNodeIdx = routeNodes.findIndex((n) => Math.hypot(n.x - pos.nx, n.y - pos.ny) <= 0.085);
-        if (hitNodeIdx !== -1) {
-            const tappedStage = stages[hitNodeIdx];
-            if (!tappedStage?.unlocked) {
-                setLockedStageToast(tappedStage);
-                soundEngine.playLocked();
-                return;
-            }
-            driveToRoadStage(hitNodeIdx);
-            return;
-        }
-
-        e.currentTarget.setPointerCapture?.(e.pointerId);
-        animRef.current.isDragging = true;
-        setIsDraggingTruck(true);
-        setLockedStageToast(null);
+    // Generous thumb grab zone centered right on the toy truck (slightly above road dot)
+    const isNearTruck = (nx, ny) => {
+        const tx = animRef.current.truckNormX;
+        const ty = animRef.current.truckNormY - 0.03;
+        return Math.hypot(nx - tx, ny - ty) <= 0.135;
     };
 
-    const handlePointerMove = (e) => {
-        if (!animRef.current.isDragging) {
-            return;
-        }
-        const pos = getPointerNorm(e.clientX, e.clientY);
-        if (!pos) {
-            return;
-        }
-
-        if (isNearEcoZone(pos.nx, pos.ny) || (pos.nx > 0.56 && pos.ny > 0.80)) {
+    const moveTruckToNormalized = (nx, ny) => {
+        if (isNearEcoZone(nx, ny) || (nx > 0.56 && ny > 0.80)) {
             animRef.current.inEco = true;
-            animRef.current.truckNormX = pos.nx;
-            animRef.current.truckNormY = pos.ny;
+            animRef.current.truckNormX = nx;
+            animRef.current.truckNormY = ny;
             animRef.current.targetNormX = ECO_ZONE_POS.x;
             animRef.current.targetNormY = ECO_ZONE_POS.y;
             if (!inEcoZone) {
@@ -986,7 +955,7 @@ export function MarioRoadMapGame({
             setInEcoZone(false);
         }
 
-        const rawProg = projectToSpline(pos.nx, pos.ny);
+        const rawProg = projectToSpline(nx, ny);
         const clamped = Math.min(maxUnlockedProgress, rawProg);
         const pt = getPointOnSpline(spline, clamped);
         animRef.current.progress = clamped;
@@ -1002,7 +971,7 @@ export function MarioRoadMapGame({
         }
     };
 
-    const handlePointerUp = () => {
+    const finishTruckDrag = () => {
         if (!animRef.current.isDragging) {
             return;
         }
@@ -1019,6 +988,163 @@ export function MarioRoadMapGame({
         setSelectedIdx(nearestIdx);
         animRef.current.targetProgress = nodeCount > 1 ? nearestIdx / (nodeCount - 1) : 0;
         onSelectStage?.(nearestIdx);
+    };
+
+    const handleTapAtNormalized = (nx, ny) => {
+        if (isNearEcoZone(nx, ny)) {
+            driveToEcoZone();
+            return true;
+        }
+
+        const hitNodeIdx = routeNodes.findIndex((n) => Math.hypot(n.x - nx, n.y - ny) <= 0.095);
+        if (hitNodeIdx !== -1) {
+            const tappedStage = stages[hitNodeIdx];
+            if (!tappedStage?.unlocked) {
+                setLockedStageToast(tappedStage);
+                soundEngine.playLocked();
+                return true;
+            }
+            driveToRoadStage(hitNodeIdx);
+            return true;
+        }
+        return false;
+    };
+
+    // Keep latest callbacks in ref so non-passive touch listeners never go stale
+    const touchLogicRef = useRef(null);
+    touchLogicRef.current = {
+        getPointerNorm,
+        isNearTruck,
+        moveTruckToNormalized,
+        finishTruckDrag,
+        handleTapAtNormalized,
+    };
+
+    // Mobile-first touch handler:
+    // - Touching & dragging the little truck locks scroll ONLY for that gesture so you can steer smoothly
+    // - Swiping anywhere else over the map lets the browser scroll the page naturally (60fps pan-y!)
+    // - Tapping any Level dot or Eco-Zone drives the truck right there
+    useEffect(() => {
+        const el = containerRef.current;
+        if (!el) {
+            return;
+        }
+
+        let tapCandidate = null;
+
+        const onTouchStart = (e) => {
+            if (e.touches.length !== 1) {
+                return;
+            }
+            const t = e.touches[0];
+            const logic = touchLogicRef.current;
+            const pos = logic.getPointerNorm(t.clientX, t.clientY);
+            if (!pos) {
+                return;
+            }
+
+            if (logic.isNearTruck(pos.nx, pos.ny)) {
+                // User grabbed the little truck directly -> hijack gesture to steer truck along road!
+                e.preventDefault();
+                setHasInteracted(true);
+                animRef.current.isDragging = true;
+                setIsDraggingTruck(true);
+                setLockedStageToast(null);
+                tapCandidate = null;
+            } else {
+                // User touched background/node -> do NOT block vertical page scroll!
+                // If they lift finger without scrolling (< 10px), treat it as a tap on a Level/Eco-Zone.
+                tapCandidate = {
+                    startX: t.clientX,
+                    startY: t.clientY,
+                    nx: pos.nx,
+                    ny: pos.ny,
+                    moved: false,
+                };
+            }
+        };
+
+        const onTouchMove = (e) => {
+            if (e.touches.length !== 1) {
+                return;
+            }
+            const t = e.touches[0];
+            if (animRef.current.isDragging) {
+                e.preventDefault();
+                const logic = touchLogicRef.current;
+                const pos = logic.getPointerNorm(t.clientX, t.clientY);
+                if (pos) {
+                    logic.moveTruckToNormalized(pos.nx, pos.ny);
+                }
+                return;
+            }
+            if (tapCandidate && Math.hypot(t.clientX - tapCandidate.startX, t.clientY - tapCandidate.startY) > 10) {
+                tapCandidate.moved = true;
+            }
+        };
+
+        const onTouchEnd = () => {
+            const logic = touchLogicRef.current;
+            if (animRef.current.isDragging) {
+                logic.finishTruckDrag();
+                return;
+            }
+            if (tapCandidate && !tapCandidate.moved) {
+                setHasInteracted(true);
+                logic.handleTapAtNormalized(tapCandidate.nx, tapCandidate.ny);
+            }
+            tapCandidate = null;
+        };
+
+        el.addEventListener('touchstart', onTouchStart, { passive: false });
+        el.addEventListener('touchmove', onTouchMove, { passive: false });
+        el.addEventListener('touchend', onTouchEnd, { passive: true });
+        el.addEventListener('touchcancel', onTouchEnd, { passive: true });
+
+        return () => {
+            el.removeEventListener('touchstart', onTouchStart);
+            el.removeEventListener('touchmove', onTouchMove);
+            el.removeEventListener('touchend', onTouchEnd);
+            el.removeEventListener('touchcancel', onTouchEnd);
+        };
+    }, []);
+
+    const handlePointerDown = (e) => {
+        if (e.pointerType === 'touch') {
+            return;
+        }
+        setHasInteracted(true);
+        const pos = getPointerNorm(e.clientX, e.clientY);
+        if (!pos) {
+            return;
+        }
+
+        if (handleTapAtNormalized(pos.nx, pos.ny)) {
+            return;
+        }
+
+        e.currentTarget.setPointerCapture?.(e.pointerId);
+        animRef.current.isDragging = true;
+        setIsDraggingTruck(true);
+        setLockedStageToast(null);
+    };
+
+    const handlePointerMove = (e) => {
+        if (e.pointerType === 'touch' || !animRef.current.isDragging) {
+            return;
+        }
+        const pos = getPointerNorm(e.clientX, e.clientY);
+        if (!pos) {
+            return;
+        }
+        moveTruckToNormalized(pos.nx, pos.ny);
+    };
+
+    const handlePointerUp = (e) => {
+        if (e.pointerType === 'touch') {
+            return;
+        }
+        finishTruckDrag();
     };
 
     const activePlayableStage = inEcoZone && sustainabilityZone ? sustainabilityZone : stages[selectedIdx] || null;
@@ -1163,8 +1289,9 @@ export function MarioRoadMapGame({
                                 exit={{ opacity: 0, y: -6 }}
                                 className="pointer-events-none absolute left-1/2 bottom-3 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0D192B]/90 border border-white/20 px-4 py-1.5 text-[11px] font-black text-white shadow-lg flex items-center gap-1.5"
                             >
-                                <Hand className="h-3.5 w-3.5 text-amber-400" />
-                                Arraste o caminhãozinho até o nível e aperte PLAY abaixo!
+                                <Hand className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+                                <span className="sm:hidden">Toque no nível ou arraste o caminhão · Deslize fora p/ rolar</span>
+                                <span className="hidden sm:inline">Arraste o caminhãozinho até o nível e aperte PLAY abaixo!</span>
                             </motion.div>
                         )}
                     </AnimatePresence>
@@ -1175,7 +1302,7 @@ export function MarioRoadMapGame({
                         onPointerMove={handlePointerMove}
                         onPointerUp={handlePointerUp}
                         onPointerCancel={handlePointerUp}
-                        className={`relative h-[420px] sm:h-[475px] lg:h-[510px] w-full select-none touch-none ${
+                        className={`relative h-[355px] sm:h-[465px] lg:h-[510px] w-full select-none touch-pan-y ${
                             isDraggingTruck ? 'cursor-grabbing' : 'cursor-grab'
                         }`}
                     >
