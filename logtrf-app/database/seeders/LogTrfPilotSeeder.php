@@ -130,16 +130,16 @@ class LogTrfPilotSeeder extends Seeder
      */
     private function seedCollaborators(array $units, array $roles, array $badges): array
     {
-        $pinHash = Hash::make('1234');
-        $adminPinHash = Hash::make('9000');
+        $pinHash = Hash::make('2412');
+        $adminPinHash = Hash::make('2412');
 
         $carlos = User::query()->updateOrCreate(
-            ['ctr_code' => 'CTR-10482'],
+            ['ctr_code' => 'CTR-0001'],
             [
-                'name' => 'Carlos Eduardo Silva',
-                'email' => 'carlos.silva@uberlandiarefrescos.com.br',
-                'cpf_last4' => '8842',
-                'cpf_hash' => Hash::make('12345678842'),
+                'name' => 'Motorista Padrão LOG TRF',
+                'email' => 'motorista.0001@uberlandiarefrescos.com.br',
+                'cpf_last4' => '0001',
+                'cpf_hash' => Hash::make('12345670001'),
                 'password' => $pinHash,
                 'pin_hash' => $pinHash,
                 'unit_id' => $units['log_trf']->id,
@@ -166,12 +166,12 @@ class LogTrfPilotSeeder extends Seeder
         ]);
 
         $admin = User::query()->updateOrCreate(
-            ['ctr_code' => 'CTR-90001'],
+            ['ctr_code' => 'CTR-0002'],
             [
-                'name' => 'Marina Oliveira (Segurança)',
-                'email' => 'marina.oliveira@uberlandiarefrescos.com.br',
-                'cpf_last4' => '9001',
-                'cpf_hash' => Hash::make('98765439001'),
+                'name' => 'Gestor Padrão LOG TRF',
+                'email' => 'gestor.0002@uberlandiarefrescos.com.br',
+                'cpf_last4' => '0002',
+                'cpf_hash' => Hash::make('98765430002'),
                 'password' => $adminPinHash,
                 'pin_hash' => $adminPinHash,
                 'unit_id' => $units['log_trf']->id,

@@ -15,7 +15,7 @@ class SustainabilitySeeder extends Seeder
 {
     public function run(): void
     {
-        $validator = User::query()->where('ctr_code', 'CTR-90001')->first();
+        $validator = User::query()->where('ctr_code', 'CTR-0002')->first();
 
         $ecoTrack = SafetyTrack::query()->updateOrCreate(
             ['code' => 'SUS'],

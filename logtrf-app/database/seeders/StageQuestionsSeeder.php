@@ -12,7 +12,7 @@ class StageQuestionsSeeder extends Seeder
 {
     public function run(): void
     {
-        $validator = User::query()->where('ctr_code', 'CTR-90001')->first();
+        $validator = User::query()->where('ctr_code', 'CTR-0002')->first();
         $tracks = SafetyTrack::query()->get()->keyBy('code');
 
         // Map existing core challenges to their stages (1..7)

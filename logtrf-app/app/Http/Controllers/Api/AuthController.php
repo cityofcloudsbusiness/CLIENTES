@@ -32,11 +32,6 @@ class AuthController extends Controller
                 ['value' => 'noite', 'label' => 'Turno Noite / Transferência'],
                 ['value' => 'administrativo', 'label' => 'Administrativo / Liderança'],
             ],
-            'demo_accounts' => [
-                ['ctr_code' => 'CTR-10482', 'pin' => '1234', 'role' => 'driver', 'label' => 'Carlos Eduardo (Caminhoneiro · 0 XP · Joguinho)'],
-                ['ctr_code' => 'CTR-90001', 'pin' => '9000', 'role' => 'manager', 'label' => 'Marina Oliveira (Gestora · Estatísticas & Configurador)'],
-                ['ctr_code' => 'CTR-00001', 'pin' => '0000', 'role' => 'supreme_manager', 'label' => 'Ricardo Almeida (Gestor Supremo · Aprovar CTRs)'],
-            ],
         ]);
     }
 
@@ -212,6 +207,10 @@ class AuthController extends Controller
         $clean = strtoupper(trim($raw));
         if (ctype_digit($clean)) {
             return 'CTR-'.$clean;
+        }
+
+        if (preg_match('/^CTR[\s\-_]*(\d+)$/', $clean, $matches) === 1) {
+            return 'CTR-'.$matches[1];
         }
 
         return $clean;

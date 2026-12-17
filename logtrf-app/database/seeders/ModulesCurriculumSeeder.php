@@ -19,7 +19,7 @@ class ModulesCurriculumSeeder extends Seeder
         $this->seedRoleHierarchy();
 
         $tracks = SafetyTrack::query()->get()->keyBy('code');
-        $validator = User::query()->where('ctr_code', 'CTR-90001')->first();
+        $validator = User::query()->where('ctr_code', 'CTR-0002')->first();
 
         $modulesData = $this->modulesBlueprint();
 
@@ -112,18 +112,20 @@ class ModulesCurriculumSeeder extends Seeder
     private function seedRoleHierarchy(): void
     {
         $pilotUnit = Unit::query()->where('code', 'LOG-TRF')->first() ?? Unit::query()->first();
+        $driverRole = JobRole::query()->where('slug', 'motorista-bitrem')->first() ?? JobRole::query()->first();
         $leadershipRole = JobRole::query()->where('slug', 'lideranca')->first() ?? JobRole::query()->first();
 
-        // 1. Gestor Supremo (approves who becomes a Manager CTR!)
-        $supremePin = Hash::make('0000');
+        $defaultPin = Hash::make('2412');
+
+        // 1. Gestor Supremo padrão (CTR-0003 · PIN 2412) — aprova quem pode ser Gestor!
         $supreme = User::query()->updateOrCreate(
-            ['ctr_code' => 'CTR-00001'],
+            ['ctr_code' => 'CTR-0003'],
             [
-                'name' => 'Ricardo Almeida (Gestor Supremo)',
-                'email' => 'ricardo.supremo@uberlandiarefrescos.com.br',
-                'cpf_last4' => '0001',
-                'password' => $supremePin,
-                'pin_hash' => $supremePin,
+                'name' => 'Gestor Supremo LOG TRF',
+                'email' => 'supremo.0003@uberlandiarefrescos.com.br',
+                'cpf_last4' => '0003',
+                'password' => $defaultPin,
+                'pin_hash' => $defaultPin,
                 'unit_id' => $pilotUnit?->id,
                 'job_role_id' => $leadershipRole?->id,
                 'shift' => 'administrativo',
@@ -136,22 +138,64 @@ class ModulesCurriculumSeeder extends Seeder
                 'access_role' => 'supreme_manager',
                 'is_active' => true,
                 'has_completed_tutorial' => true,
-                'avatar_initials' => 'RA',
+                'avatar_initials' => 'GS',
             ]
         );
 
-        // 2. Gestora padrão aprovada pelo Gestor Supremo
-        User::query()->where('ctr_code', 'CTR-90001')->update([
-            'access_role' => 'manager',
-            'is_admin' => true,
-            'approved_by_user_id' => $supreme->id,
-            'approved_at' => now()->subDays(10),
-            'has_completed_tutorial' => true,
-        ]);
+        // 2. Gestor padrão (CTR-0002 · PIN 2412) aprovado pelo Gestor Supremo
+        User::query()->updateOrCreate(
+            ['ctr_code' => 'CTR-0002'],
+            [
+                'name' => 'Gestor Padrão LOG TRF',
+                'email' => 'gestor.0002@uberlandiarefrescos.com.br',
+                'cpf_last4' => '0002',
+                'password' => $defaultPin,
+                'pin_hash' => $defaultPin,
+                'unit_id' => $pilotUnit?->id,
+                'job_role_id' => $leadershipRole?->id,
+                'shift' => 'administrativo',
+                'is_admin' => true,
+                'access_role' => 'manager',
+                'approved_by_user_id' => $supreme->id,
+                'approved_at' => now(),
+                'is_active' => true,
+                'has_completed_tutorial' => true,
+                'avatar_initials' => 'GP',
+            ]
+        );
 
-        // 3. Todos os demais são estritamente Motoristas/Operação ('driver')
+        // 3. Motorista padrão (CTR-0001 · PIN 2412) — acesso exclusivo ao jogo
+        User::query()->updateOrCreate(
+            ['ctr_code' => 'CTR-0001'],
+            [
+                'name' => 'Motorista Padrão LOG TRF',
+                'email' => 'motorista.0001@uberlandiarefrescos.com.br',
+                'cpf_last4' => '0001',
+                'password' => $defaultPin,
+                'pin_hash' => $defaultPin,
+                'unit_id' => $pilotUnit?->id,
+                'job_role_id' => $driverRole?->id,
+                'shift' => 'manha',
+                'is_admin' => false,
+                'access_role' => 'driver',
+                'is_active' => true,
+                'avatar_initials' => 'MP',
+            ]
+        );
+
+        // 4. Desativa eventuais CTRs de demonstração antigas caso o banco não tenha sido recriado do zero
         User::query()
-            ->whereNotIn('ctr_code', ['CTR-00001', 'CTR-90001'])
+            ->whereIn('ctr_code', ['CTR-00001', 'CTR-90001'])
+            ->update([
+                'access_role' => 'driver',
+                'is_admin' => false,
+                'is_active' => false,
+            ]);
+
+        // 5. Todos os demais são estritamente Motoristas/Operação ('driver') até aprovação pelo Supremo
+        User::query()
+            ->whereNotIn('ctr_code', ['CTR-0002', 'CTR-0003'])
+            ->where('access_role', '!=', 'manager')
             ->update([
                 'access_role' => 'driver',
                 'is_admin' => false,

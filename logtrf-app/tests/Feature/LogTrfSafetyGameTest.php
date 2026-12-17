@@ -32,13 +32,13 @@ class LogTrfSafetyGameTest extends TestCase
     public function test_collaborator_can_login_with_ctr_and_receive_hud_profile(): void
     {
         $response = $this->postJson('/api/v1/auth/login', [
-            'ctr_code' => 'CTR-10482',
-            'credential' => '1234',
+            'ctr_code' => '0001',
+            'credential' => '2412',
             'remember' => true,
         ]);
 
         $response->assertOk()
-            ->assertJsonPath('user.ctr_code', 'CTR-10482')
+            ->assertJsonPath('user.ctr_code', 'CTR-0001')
             ->assertJsonPath('user.xp_total', 0)
             ->assertJsonPath('user.level', 1)
             ->assertJsonPath('user.login_count', 1)
@@ -50,7 +50,7 @@ class LogTrfSafetyGameTest extends TestCase
             ->assertJsonPath('user.has_completed_tutorial', true);
 
         $this->assertDatabaseHas('users', [
-            'ctr_code' => 'CTR-10482',
+            'ctr_code' => 'CTR-0001',
             'has_completed_tutorial' => true,
         ]);
     }
@@ -83,7 +83,7 @@ class LogTrfSafetyGameTest extends TestCase
 
     public function test_daily_bitrem_rain_challenge_awards_xp_and_schedules_spaced_repetition(): void
     {
-        $carlos = User::query()->where('ctr_code', 'CTR-10482')->firstOrFail();
+        $carlos = User::query()->where('ctr_code', 'CTR-0001')->firstOrFail();
         $challenge = Challenge::query()->where('code', 'RTM-CHU-001')->with('options')->firstOrFail();
         $correctOption = $challenge->options->firstWhere('is_correct', true);
 
@@ -112,7 +112,7 @@ class LogTrfSafetyGameTest extends TestCase
 
     public function test_find_the_risk_hotspots_attempt_computes_accuracy_and_awards_badge(): void
     {
-        $carlos = User::query()->where('ctr_code', 'CTR-10482')->firstOrFail();
+        $carlos = User::query()->where('ctr_code', 'CTR-0001')->firstOrFail();
         $riskChallenge = Challenge::query()->where('code', 'RISK-DOCA-001')->with('hotspots')->firstOrFail();
         $allHotspotIds = $riskChallenge->hotspots->pluck('id')->all();
 
@@ -128,7 +128,7 @@ class LogTrfSafetyGameTest extends TestCase
 
     public function test_leadership_dashboard_returns_all_30_day_pilot_kpis_and_csv_export(): void
     {
-        $admin = User::query()->where('ctr_code', 'CTR-90001')->firstOrFail();
+        $admin = User::query()->where('ctr_code', 'CTR-0002')->firstOrFail();
 
         $dashboard = $this->actingAs($admin)->getJson('/api/v1/leadership/dashboard');
 
@@ -159,7 +159,7 @@ class LogTrfSafetyGameTest extends TestCase
 
     public function test_cms_allows_safety_team_to_publish_new_validated_challenge(): void
     {
-        $admin = User::query()->where('ctr_code', 'CTR-90001')->firstOrFail();
+        $admin = User::query()->where('ctr_code', 'CTR-0002')->firstOrFail();
         $track = SafetyTrack::query()->where('code', 'RTM')->firstOrFail();
 
         $response = $this->actingAs($admin)->postJson('/api/v1/cms/challenges', [
@@ -198,7 +198,7 @@ class LogTrfSafetyGameTest extends TestCase
 
     public function test_stage_progression_locks_next_stage_until_minimum_score_is_achieved(): void
     {
-        $carlos = User::query()->where('ctr_code', 'CTR-10482')->firstOrFail();
+        $carlos = User::query()->where('ctr_code', 'CTR-0001')->firstOrFail();
 
         // Initially Stage 1 is unlocked and Stage 2 is locked
         $home = $this->actingAs($carlos)->getJson('/api/v1/game/home');
@@ -239,7 +239,7 @@ class LogTrfSafetyGameTest extends TestCase
 
     public function test_sustainability_field_is_always_accessible_and_computes_esg_eco_points(): void
     {
-        $carlos = User::query()->where('ctr_code', 'CTR-10482')->firstOrFail();
+        $carlos = User::query()->where('ctr_code', 'CTR-0001')->firstOrFail();
 
         $home = $this->actingAs($carlos)->getJson('/api/v1/game/home');
         $home->assertOk()
@@ -272,7 +272,7 @@ class LogTrfSafetyGameTest extends TestCase
 
     public function test_ten_modules_with_seven_discipline_levels_are_seeded_and_loaded(): void
     {
-        $carlos = User::query()->where('ctr_code', 'CTR-10482')->firstOrFail();
+        $carlos = User::query()->where('ctr_code', 'CTR-0001')->firstOrFail();
 
         $home = $this->actingAs($carlos)->getJson('/api/v1/game/home');
         $home->assertOk();
@@ -288,9 +288,9 @@ class LogTrfSafetyGameTest extends TestCase
 
     public function test_strict_role_separation_and_supreme_manager_ctr_approval(): void
     {
-        $driver = User::query()->where('ctr_code', 'CTR-10482')->firstOrFail();
-        $manager = User::query()->where('ctr_code', 'CTR-90001')->firstOrFail();
-        $supreme = User::query()->where('ctr_code', 'CTR-00001')->firstOrFail();
+        $driver = User::query()->where('ctr_code', 'CTR-0001')->firstOrFail();
+        $manager = User::query()->where('ctr_code', 'CTR-0002')->firstOrFail();
+        $supreme = User::query()->where('ctr_code', 'CTR-0003')->firstOrFail();
 
         // Driver CANNOT access Leadership BI, CMS, or Supreme approval endpoints
         $this->actingAs($driver)->getJson('/api/v1/leadership/dashboard')->assertForbidden();
@@ -327,7 +327,7 @@ class LogTrfSafetyGameTest extends TestCase
 
     public function test_manager_can_create_dynamic_module_and_edit_questions_in_cms(): void
     {
-        $manager = User::query()->where('ctr_code', 'CTR-90001')->firstOrFail();
+        $manager = User::query()->where('ctr_code', 'CTR-0002')->firstOrFail();
         $track = SafetyTrack::query()->where('code', 'RTM')->firstOrFail();
 
         // Create a brand-new 11th module with custom colors & scenery

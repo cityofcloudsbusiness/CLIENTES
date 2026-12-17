@@ -9,7 +9,6 @@ import {
     Briefcase,
     Clock,
     CheckCircle2,
-    Sparkles,
     AlertCircle,
     Leaf,
     HelpCircle,
@@ -40,13 +39,13 @@ export function AuthScreen({ onAuthenticated }) {
     const [mode, setMode] = useState('login'); // 'login' | 'register'
     const [showGuide, setShowGuide] = useState(false);
     const [guideStep, setGuideStep] = useState(0);
-    const [meta, setMeta] = useState({ units: [], roles: [], shifts: [], demo_accounts: [] });
+    const [meta, setMeta] = useState({ units: [], roles: [], shifts: [] });
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
 
-    // Login state
-    const [ctrCode, setCtrCode] = useState('CTR-10482');
-    const [credential, setCredential] = useState('1234');
+    // Login state (sem credenciais pré-preenchidas em produção)
+    const [ctrCode, setCtrCode] = useState('');
+    const [credential, setCredential] = useState('');
     const [remember, setRemember] = useState(true);
 
     // Registration state
@@ -105,21 +104,6 @@ export function AuthScreen({ onAuthenticated }) {
             onAuthenticated(res.user);
         } catch (err) {
             setError(err.message || 'Verifique os campos obrigatórios para ativar seu CTR.');
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    const quickLogin = async (demoCtr, demoPin) => {
-        setCtrCode(demoCtr);
-        setCredential(demoPin);
-        setError('');
-        setLoading(true);
-        try {
-            const res = await api.login({ ctr_code: demoCtr, credential: demoPin, remember: true });
-            onAuthenticated(res.user);
-        } catch (err) {
-            setError(err.message);
         } finally {
             setLoading(false);
         }
@@ -449,7 +433,7 @@ export function AuthScreen({ onAuthenticated }) {
                                             required
                                             value={ctrCode}
                                             onChange={(e) => setCtrCode(e.target.value)}
-                                            placeholder="Ex: CTR-10482"
+                                            placeholder="Ex: CTR-0001 ou 0001"
                                             className="w-full min-h-[48px] rounded-xl border border-zinc-300 bg-white px-4 text-sm font-bold text-zinc-900 outline-none focus:border-[#F40009] focus:ring-4 focus:ring-red-500/10 transition"
                                         />
                                     </div>
@@ -490,66 +474,6 @@ export function AuthScreen({ onAuthenticated }) {
                                         {loading ? 'Entrando...' : 'ENTRAR NO JOGO'}
                                         <ArrowRight className="h-4 w-4" />
                                     </button>
-
-                                    {/* Clean Quick Demo Buttons — 3 Distinct CTR Roles */}
-                                    <div className="pt-4 mt-2 border-t border-zinc-100">
-                                        <p className="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 mb-2 flex items-center gap-1">
-                                            <Sparkles className="h-3.5 w-3.5 text-[#F40009]" />
-                                            Acesso Rápido por CTR (Motorista · Gestor · Gestor Supremo)
-                                        </p>
-                                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                                            <button
-                                                type="button"
-                                                disabled={loading}
-                                                onClick={() => quickLogin('CTR-10482', '1234')}
-                                                className="min-h-[48px] flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50/80 px-3 py-2 text-left hover:border-[#F40009] hover:bg-red-50/40 transition cursor-pointer"
-                                            >
-                                                <div className="min-w-0">
-                                                    <div className="text-[11px] font-black text-zinc-900 truncate">
-                                                        🚚 Motorista
-                                                    </div>
-                                                    <div className="text-[10px] text-zinc-500">CTR-10482</div>
-                                                </div>
-                                                <span className="rounded-lg bg-[#F40009] px-1.5 py-0.5 text-[9px] font-black text-white">
-                                                    JOGO
-                                                </span>
-                                            </button>
-
-                                            <button
-                                                type="button"
-                                                disabled={loading}
-                                                onClick={() => quickLogin('CTR-90001', '9000')}
-                                                className="min-h-[48px] flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50/80 px-3 py-2 text-left hover:border-zinc-900 hover:bg-zinc-100 transition cursor-pointer"
-                                            >
-                                                <div className="min-w-0">
-                                                    <div className="text-[11px] font-black text-zinc-900 truncate">
-                                                        🛡️ Gestor
-                                                    </div>
-                                                    <div className="text-[10px] text-zinc-500">CTR-90001</div>
-                                                </div>
-                                                <span className="rounded-lg bg-[#141416] px-1.5 py-0.5 text-[9px] font-black text-white">
-                                                    BI/CMS
-                                                </span>
-                                            </button>
-
-                                            <button
-                                                type="button"
-                                                disabled={loading}
-                                                onClick={() => quickLogin('CTR-00001', '0000')}
-                                                className="min-h-[48px] flex items-center justify-between rounded-xl border border-amber-300 bg-amber-50/70 px-3 py-2 text-left hover:border-amber-500 hover:bg-amber-100/70 transition cursor-pointer"
-                                            >
-                                                <div className="min-w-0">
-                                                    <div className="text-[11px] font-black text-amber-950 truncate">
-                                                        👑 Supremo
-                                                    </div>
-                                                    <div className="text-[10px] text-amber-800">CTR-00001</div>
-                                                </div>
-                                                <span className="rounded-lg bg-amber-400 px-1.5 py-0.5 text-[9px] font-black text-[#141416]">
-                                                    CTRs
-                                                </span>
-                                            </button>
-                                        </div>
-                                    </div>
                                 </motion.form>
                             ) : (
                                 <motion.form
